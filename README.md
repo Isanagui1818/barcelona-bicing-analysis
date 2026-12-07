@@ -1,49 +1,50 @@
-# Análisis del sistema Bicing Barcelona (2020–2024)
+# Bicing Barcelona System Analysis (2020–2024)
 
-Análisis exploratorio y visual del servicio público de bicicletas compartidas de Barcelona
-basado en un conjunto de datos de **223 millones de filas** entre archivos anuales (2020–2024).
+Exploratory and visual analysis of Barcelona's public bike-sharing service
+based on a dataset of **223 million rows** across annual files (2020–2024).
 
-## Canalización de datos
+## Data Pipeline
 
-El proceso comenzó con la exploración individual de cada archivo anual:
-eliminar valores nulos, eliminar columnas irrelevantes y normalizar esquemas
-para permitir fusión todos los años en un único conjunto de datos. Dado el volumen de datos,
-El archivo resultante se compiló en **Formato parquet**, significativamente
-reducir la carga y los tiempos de proceso en comparación con trabajar con archivos CSV.
+The process started with individual exploration of each annual file:
+removing null values, dropping irrelevant columns, and normalising schemas
+to enable merging all years into a single dataset. Given the data volume,
+the resulting file was compiled into **Parquet format**, significantly
+reducing load and processing times compared to working with CSV files.
 
-## Muerte estratificada
+## Stratified Sampling
 
-El proceso del conjunto de datos completo para la generación de mapas de calor no fue factible
-memoria. A **Muerte de 10.000 registros** Se construye utilizando criterios de estratificación
-por barrio, hora del día y mes del año, aseguro la muerte
-seguido siendo representativo de los patrones de uso reales.
+Processing the full dataset for heat map generation was not feasible in
+memory. A **10,000-record sample** was built using stratification criteria
+by neighbourhood, time of day, and month of year, ensuring the sample
+remained representative of real usage patterns.
 
-## Proxy variable y limitación metodológica
+## Proxy Variable and Methodological Limitation
 
-El conjunto de datos no registra directamente si una bicicleta está en uso. A
-aproximemos esto, la diferencia entre la capacidad máxima de cada estación
-y las bicicletas disponibles en un momento dado se utilizaron como estimación de bicicletas
-en circulación. Este enfoque introduce un sesgo conocido: el sistema de furgonetas que
-La redistribución de bicicletas entre estaciones puede crear brechas o excelentes que
-No hay reflexión la demanda real.
+The dataset does not directly record whether a bike is in use. To
+approximate this, the difference between each station's maximum capacity
+and available bikes at any given moment was used as an estimate of bikes
+in circulation. This approach introduces a known bias: the van system that
+redistributes bikes between stations can create gaps or surpluses that do
+not reflect real demand.
 
-## Clave Hallazgo
+## Key Finding
 
-A pesar de esta limitación, el análisis visual revela una coherencia
-Patrón diferencial: barrios costeros con niveles de ingresos más bajos
-Concentrar el uso en las primeras horas de la mañana, mis que los más ricos
-Los barrios moriren mayor actividad entre las 17:00–19:00. El patrón se mantiene
-estable en diferentes días y meses, lo que sugiere que refleja la realidad
-comportamiento de movilidad en el lugar del estado operativo de la redistribución
-sistema.
+Despite this limitation, the visual analysis reveals a consistent
+differential pattern: coastal neighbourhoods with lower income levels
+concentrate usage in the early morning hours, while wealthier
+neighbourhoods show higher activity between 17:00–19:00. The pattern holds
+stable across different days and months, suggesting it reflects real
+mobility behaviour rather than operational noise from the redistribution
+system.
 
-# Presentación final del proyecto:
-- [Presentación final del proyecto](https://www.canva.com/design/DAGmCY6ezpQ/jewSJEZVutvoF-PRD4fX7Q/edit?utm_content=DAGmCY6ezpQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+# Final project presentation:
+- [Final project presentation](https://www.canva.com/design/DAGmCY6ezpQ/jewSJEZVutvoF-PRD4fX7Q/edit?utm_content=DAGmCY6ezpQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
-# Gráficos para la presentación final del proyecto en formato HTML:
-- [Geolocalización de estaciones de bicicletas](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Geolocalizacion_estaciones_bicing.html)
-- [Número de estaciones de Bicing](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Num_estaciones_bicing_interactivo.html)
-- [Mapa de calor del uso de la bicicleta Bicing](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Mapa_de_calor_uso_bicis.html)
-- [Distritos por uso prometido](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso.html)
-- [Gráfico de rojo por distritos](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grafo_red_distritos.html)
-- [Diagrama de caja: ingresos, distritos y horas de uso](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/diagrama_cajas_grupos_renta.html)
+# Graphics for the final project presentation in HTML format:
+- [Bicing stations geolocation](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Geolocalizacion_estaciones_bicing.html)
+- [Number of Bicing stations](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Num_estaciones_bicing_interactivo.html)
+- [Bicing bike usage heatmap](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Mapa_de_calor_uso_bicis.html)
+- [Districts by average usage](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso.html)
+- [Network graph by districts](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grafo_red_distritos.html)
+- [Boxplot: income, districts and usage hours](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/diagrama_cajas_grupos_renta.html)
+

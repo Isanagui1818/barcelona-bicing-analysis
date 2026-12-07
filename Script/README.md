@@ -1,2 +1,2 @@
-- El análisis exploratorio es con todo el conjunto de datos de Bicing
-- En la carpeta Sample 10k es el código para trabajar con una muestra de solo 10k de casos de los datos de Bicing
+- The exploratory analysis uses the full Bicing dataset.
+- The `Sample 10K` folder contains the code to work with a sample of only 10,000 records from the Bicing data.
