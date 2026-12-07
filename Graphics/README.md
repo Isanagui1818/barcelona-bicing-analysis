@@ -14,6 +14,18 @@ Each chart name indicates the analysis it comes from:
 - [Network graph of significant differences between districts — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grafo_red_distritos_completo.html)
 - [Map: significant differences between districts, hour by hour — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_diferencias_distritos_por_hora_completo.html)
 
+## Special events — full dataset (2020–2024)
+
+From [`analisis eventos.ipynb`](../Script/analisis%20eventos.ipynb).
+
+*How to read the calendar:* each cell is one day (rows = weekdays, columns = weeks of the year). Red means more usage than usual for that weekday in the surrounding weeks, blue means less. Circles mark public holidays and diamonds Barça home matches; hover over a day to see its details.
+
+- [Calendar of daily usage vs usual, with holidays and Barça matches — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/calendario_eventos_completo.html)
+- [Usage change on each weekday holiday — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/festivos_variacion_uso_completo.html)
+- [Hourly profile: weekday holiday vs working day vs Sunday — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/festivos_perfil_horario_completo.html)
+- [Bicing stations within 800 m of the Barça stadiums — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/estaciones_estadios_completo.html)
+- [Usage near the stadium around Barça home matches (with vs without fans) — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/partidos_barca_completo.html)
+
 ## Sample 10k (January–May 2024)
 
 - [Bike usage heat map by station and hour — Sample 10k](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Mapa_de_calor_uso_bicis.html)

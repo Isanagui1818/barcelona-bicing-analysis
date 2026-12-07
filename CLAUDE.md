@@ -120,3 +120,20 @@ salidas Plotly, pesadas e invisibles en GitHub). El exploratorio se guarda sin s
   de los datos: sample `31/12/2023 – 31/05/2024`, completo `01/01/2020 – 01/06/2024` (hora local). Los dos gráficos
   que solo usan el listado de estaciones llevan `SUBTITULO_ESTACIONES` (Open Data BCN 2025).
 - El "Key Finding" del README se basa ahora en el dataset completo.
+
+## 5.ª iteración (dic-2026): `Script/analisis eventos.ipynb`
+
+- Solo dataset completo (la autora decidió ignorar el sample: ~65 registros/día, insuficiente).
+- Festivos: librería `holidays` (`Spain(subdiv='CT')`, nacional vs Cataluña según `Spain()`), + locales de Barcelona
+  **a mano** en `FESTIVOS_LOCALES_BCN`: 2020 1/6 y 24/9 · 2021 24/5 y 24/9 · 2022 24/9 (sáb) y 26/9 · 2023 **5/6** y 25/9 ·
+  2024 20/5 y 24/9 (decretos de la Gaseta Municipal; 2020 y 2022 de prensa/betevé). El dataset de Open Data BCN de
+  festivos solo trae 2026–2027.
+- Partidos: `Script/Eventos/partidos_barca_liga.csv` (football-data.co.uk, SP1 1920–2324). **La hora original es UK** →
+  convertida a Barcelona (+1 h; verificado con los Clásicos). Estadio: Camp Nou hasta 2022-23, Estadi Olímpic 2023-24.
+  Sin público: 10/03/2020–31/07/2021.
+- Método: referencia = mediana del mismo día de la semana ±3 semanas (festivos) / ±4 semanas sin partido ni festivo
+  (partidos, misma hora). Estaciones < 800 m del estadio (18 Camp Nou, 5 Montjuïc).
+- Resultados: festivos −1,7 % mediana (94 % bajan, Wilcoxon p ≈ 6e-13), perfil ≈ domingo. Partidos con público:
+  −9 a −11 anclajes libres durante el partido, +3 a +5 después; sin público ≈ 0.
+- El `pip` del Python 3.13 de la autora estaba roto (faltaba `pip/_vendor/rich/console.py`); se reparó reinstalando
+  pip 25.3 desde el wheel con `PYTHONPATH=<wheel> py -3.13 -m pip install --force-reinstall <wheel>`.

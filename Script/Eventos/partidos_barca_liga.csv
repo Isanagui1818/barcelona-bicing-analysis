@@ -1,0 +1,191 @@
+temporada,inicio_hora_local,condicion,rival,goles_barca,goles_rival,estadio,publico
+2019-20,2019-08-16 21:00,Visitante,Ath Bilbao,0,1,,
+2019-20,2019-08-25 21:00,Local,Betis,5,2,Camp Nou,Con público
+2019-20,2019-08-31 17:00,Visitante,Osasuna,2,2,,
+2019-20,2019-09-14 21:00,Local,Valencia,5,2,Camp Nou,Con público
+2019-20,2019-09-21 21:00,Visitante,Granada,0,2,,
+2019-20,2019-09-24 21:00,Local,Villarreal,2,1,Camp Nou,Con público
+2019-20,2019-09-28 16:00,Visitante,Getafe,2,0,,
+2019-20,2019-10-06 21:00,Local,Sevilla,4,0,Camp Nou,Con público
+2019-20,2019-10-19 13:00,Visitante,Eibar,3,0,,
+2019-20,2019-10-29 21:15,Local,Valladolid,5,1,Camp Nou,Con público
+2019-20,2019-11-02 16:00,Visitante,Levante,1,3,,
+2019-20,2019-11-09 21:00,Local,Celta,4,1,Camp Nou,Con público
+2019-20,2019-11-23 13:00,Visitante,Leganes,2,1,,
+2019-20,2019-12-01 21:00,Visitante,Ath Madrid,1,0,,
+2019-20,2019-12-07 21:00,Local,Mallorca,5,2,Camp Nou,Con público
+2019-20,2019-12-14 16:00,Visitante,Sociedad,2,2,,
+2019-20,2019-12-18 20:00,Local,Real Madrid,0,0,Camp Nou,Con público
+2019-20,2019-12-21 16:00,Local,Alaves,4,1,Camp Nou,Con público
+2019-20,2020-01-04 21:00,Visitante,Espanol,2,2,,
+2019-20,2020-01-19 21:00,Local,Granada,1,0,Camp Nou,Con público
+2019-20,2020-01-25 16:00,Visitante,Valencia,0,2,,
+2019-20,2020-02-02 21:00,Local,Levante,2,1,Camp Nou,Con público
+2019-20,2020-02-09 21:00,Visitante,Betis,3,2,,
+2019-20,2020-02-15 16:00,Local,Getafe,2,1,Camp Nou,Con público
+2019-20,2020-02-22 16:00,Local,Eibar,5,0,Camp Nou,Con público
+2019-20,2020-03-01 21:00,Visitante,Real Madrid,0,2,,
+2019-20,2020-03-07 18:30,Local,Sociedad,1,0,Camp Nou,Con público
+2019-20,2020-06-13 22:00,Visitante,Mallorca,4,0,,
+2019-20,2020-06-16 22:00,Local,Leganes,2,0,Camp Nou,Sin público (COVID)
+2019-20,2020-06-19 22:00,Visitante,Sevilla,0,0,,
+2019-20,2020-06-23 22:00,Local,Ath Bilbao,1,0,Camp Nou,Sin público (COVID)
+2019-20,2020-06-27 17:00,Visitante,Celta,2,2,,
+2019-20,2020-06-30 22:00,Local,Ath Madrid,2,2,Camp Nou,Sin público (COVID)
+2019-20,2020-07-05 22:00,Visitante,Villarreal,4,1,,
+2019-20,2020-07-08 22:00,Local,Espanol,1,0,Camp Nou,Sin público (COVID)
+2019-20,2020-07-11 19:30,Visitante,Valladolid,1,0,,
+2019-20,2020-07-16 21:00,Local,Osasuna,1,2,Camp Nou,Sin público (COVID)
+2019-20,2020-07-19 17:00,Visitante,Alaves,5,0,,
+2020-21,2020-09-27 21:00,Local,Villarreal,4,0,Camp Nou,Sin público (COVID)
+2020-21,2020-10-01 21:30,Visitante,Celta,3,0,,
+2020-21,2020-10-04 21:00,Local,Sevilla,1,1,Camp Nou,Sin público (COVID)
+2020-21,2020-10-17 21:00,Visitante,Getafe,0,1,,
+2020-21,2020-10-24 16:00,Local,Real Madrid,1,3,Camp Nou,Sin público (COVID)
+2020-21,2020-10-31 21:00,Visitante,Alaves,1,1,,
+2020-21,2020-11-07 16:15,Local,Betis,5,2,Camp Nou,Sin público (COVID)
+2020-21,2020-11-21 21:00,Visitante,Ath Madrid,0,1,,
+2020-21,2020-11-29 14:00,Local,Osasuna,4,0,Camp Nou,Sin público (COVID)
+2020-21,2020-12-05 21:00,Visitante,Cadiz,1,2,,
+2020-21,2020-12-13 21:00,Local,Levante,1,0,Camp Nou,Sin público (COVID)
+2020-21,2020-12-16 21:00,Local,Sociedad,2,1,Camp Nou,Sin público (COVID)
+2020-21,2020-12-19 16:15,Local,Valencia,2,2,Camp Nou,Sin público (COVID)
+2020-21,2020-12-22 22:00,Visitante,Valladolid,3,0,,
+2020-21,2020-12-29 19:15,Local,Eibar,1,1,Camp Nou,Sin público (COVID)
+2020-21,2021-01-03 21:00,Visitante,Huesca,1,0,,
+2020-21,2021-01-06 21:00,Visitante,Ath Bilbao,3,2,,
+2020-21,2021-01-09 18:30,Visitante,Granada,4,0,,
+2020-21,2021-01-24 16:15,Visitante,Elche,2,0,,
+2020-21,2021-01-31 21:00,Local,Ath Bilbao,2,1,Camp Nou,Sin público (COVID)
+2020-21,2021-02-07 21:00,Visitante,Betis,3,2,,
+2020-21,2021-02-13 21:00,Local,Alaves,5,1,Camp Nou,Sin público (COVID)
+2020-21,2021-02-21 14:00,Local,Cadiz,1,1,Camp Nou,Sin público (COVID)
+2020-21,2021-02-24 19:00,Local,Elche,3,0,Camp Nou,Sin público (COVID)
+2020-21,2021-02-27 16:15,Visitante,Sevilla,2,0,,
+2020-21,2021-03-06 21:00,Visitante,Osasuna,2,0,,
+2020-21,2021-03-15 21:00,Local,Huesca,4,1,Camp Nou,Sin público (COVID)
+2020-21,2021-03-21 21:00,Visitante,Sociedad,6,1,,
+2020-21,2021-04-05 21:00,Local,Valladolid,1,0,Camp Nou,Sin público (COVID)
+2020-21,2021-04-10 21:00,Visitante,Real Madrid,1,2,,
+2020-21,2021-04-22 22:00,Local,Getafe,5,2,Camp Nou,Sin público (COVID)
+2020-21,2021-04-25 16:15,Visitante,Villarreal,2,1,,
+2020-21,2021-04-29 19:00,Local,Granada,1,2,Camp Nou,Sin público (COVID)
+2020-21,2021-05-02 21:00,Visitante,Valencia,3,2,,
+2020-21,2021-05-08 16:15,Local,Ath Madrid,0,0,Camp Nou,Sin público (COVID)
+2020-21,2021-05-11 22:00,Visitante,Levante,3,3,,
+2020-21,2021-05-16 18:30,Local,Celta,1,2,Camp Nou,Sin público (COVID)
+2020-21,2021-05-22 18:00,Visitante,Eibar,1,0,,
+2021-22,2021-08-15 20:00,Local,Sociedad,4,2,Camp Nou,Con público
+2021-22,2021-08-21 22:00,Visitante,Ath Bilbao,1,1,,
+2021-22,2021-08-29 17:00,Local,Getafe,2,1,Camp Nou,Con público
+2021-22,2021-09-20 21:00,Local,Granada,1,1,Camp Nou,Con público
+2021-22,2021-09-23 22:00,Visitante,Cadiz,0,0,,
+2021-22,2021-09-26 16:15,Local,Levante,3,0,Camp Nou,Con público
+2021-22,2021-10-02 21:00,Visitante,Ath Madrid,0,2,,
+2021-22,2021-10-17 21:00,Local,Valencia,3,1,Camp Nou,Con público
+2021-22,2021-10-24 16:15,Local,Real Madrid,1,2,Camp Nou,Con público
+2021-22,2021-10-27 19:00,Visitante,Vallecano,0,1,,
+2021-22,2021-10-30 21:00,Local,Alaves,1,1,Camp Nou,Con público
+2021-22,2021-11-06 16:15,Visitante,Celta,3,3,,
+2021-22,2021-11-20 21:00,Local,Espanol,1,0,Camp Nou,Con público
+2021-22,2021-11-27 21:00,Visitante,Villarreal,3,1,,
+2021-22,2021-12-04 16:15,Local,Betis,0,1,Camp Nou,Con público
+2021-22,2021-12-12 16:15,Visitante,Osasuna,2,2,,
+2021-22,2021-12-18 18:30,Local,Elche,3,2,Camp Nou,Con público
+2021-22,2021-12-21 21:30,Visitante,Sevilla,1,1,,
+2021-22,2022-01-02 21:00,Visitante,Mallorca,1,0,,
+2021-22,2022-01-08 18:30,Visitante,Granada,1,1,,
+2021-22,2022-01-23 21:00,Visitante,Alaves,1,0,,
+2021-22,2022-02-06 16:15,Local,Ath Madrid,4,2,Camp Nou,Con público
+2021-22,2022-02-13 21:00,Visitante,Espanol,2,2,,
+2021-22,2022-02-20 16:15,Visitante,Valencia,4,1,,
+2021-22,2022-02-27 21:00,Local,Ath Bilbao,4,0,Camp Nou,Con público
+2021-22,2022-03-06 16:15,Visitante,Elche,2,1,,
+2021-22,2022-03-13 21:00,Local,Osasuna,4,0,Camp Nou,Con público
+2021-22,2022-03-20 21:00,Visitante,Real Madrid,4,0,,
+2021-22,2022-04-03 21:00,Local,Sevilla,1,0,Camp Nou,Con público
+2021-22,2022-04-10 21:00,Visitante,Levante,3,2,,
+2021-22,2022-04-18 21:00,Local,Cadiz,0,1,Camp Nou,Con público
+2021-22,2022-04-21 21:30,Visitante,Sociedad,1,0,,
+2021-22,2022-04-24 21:00,Local,Vallecano,0,1,Camp Nou,Con público
+2021-22,2022-05-01 21:00,Local,Mallorca,2,1,Camp Nou,Con público
+2021-22,2022-05-07 21:00,Visitante,Betis,2,1,,
+2021-22,2022-05-10 21:30,Local,Celta,3,1,Camp Nou,Con público
+2021-22,2022-05-15 19:30,Visitante,Getafe,0,0,,
+2021-22,2022-05-22 22:00,Local,Villarreal,0,2,Camp Nou,Con público
+2022-23,2022-08-13 21:00,Local,Vallecano,0,0,Camp Nou,Con público
+2022-23,2022-08-21 22:00,Visitante,Sociedad,4,1,,
+2022-23,2022-08-28 19:30,Local,Valladolid,4,0,Camp Nou,Con público
+2022-23,2022-09-03 21:00,Visitante,Sevilla,3,0,,
+2022-23,2022-09-10 18:30,Visitante,Cadiz,4,0,,
+2022-23,2022-09-17 16:15,Local,Elche,3,0,Camp Nou,Con público
+2022-23,2022-10-01 21:00,Visitante,Mallorca,1,0,,
+2022-23,2022-10-09 21:00,Local,Celta,1,0,Camp Nou,Con público
+2022-23,2022-10-16 16:15,Visitante,Real Madrid,1,3,,
+2022-23,2022-10-20 21:00,Local,Villarreal,3,0,Camp Nou,Con público
+2022-23,2022-10-23 21:00,Local,Ath Bilbao,4,0,Camp Nou,Con público
+2022-23,2022-10-29 21:00,Visitante,Valencia,1,0,,
+2022-23,2022-11-05 21:00,Local,Almeria,2,0,Camp Nou,Con público
+2022-23,2022-11-08 21:30,Visitante,Osasuna,2,1,,
+2022-23,2022-12-31 14:00,Local,Espanol,1,1,Camp Nou,Con público
+2022-23,2023-01-08 21:00,Visitante,Ath Madrid,1,0,,
+2022-23,2023-01-22 18:30,Local,Getafe,1,0,Camp Nou,Con público
+2022-23,2023-01-28 16:15,Visitante,Girona,1,0,,
+2022-23,2023-02-01 21:00,Visitante,Betis,2,1,,
+2022-23,2023-02-05 21:00,Local,Sevilla,3,0,Camp Nou,Con público
+2022-23,2023-02-12 21:00,Visitante,Villarreal,1,0,,
+2022-23,2023-02-19 21:00,Local,Cadiz,2,0,Camp Nou,Con público
+2022-23,2023-02-26 18:30,Visitante,Almeria,0,1,,
+2022-23,2023-03-05 16:15,Local,Valencia,1,0,Camp Nou,Con público
+2022-23,2023-03-12 21:00,Visitante,Ath Bilbao,1,0,,
+2022-23,2023-03-19 21:00,Local,Real Madrid,2,1,Camp Nou,Con público
+2022-23,2023-04-01 21:00,Visitante,Elche,4,0,,
+2022-23,2023-04-10 21:00,Local,Girona,0,0,Camp Nou,Con público
+2022-23,2023-04-16 16:15,Visitante,Getafe,0,0,,
+2022-23,2023-04-23 16:15,Local,Ath Madrid,1,0,Camp Nou,Con público
+2022-23,2023-04-26 22:00,Visitante,Vallecano,1,2,,
+2022-23,2023-04-29 21:00,Local,Betis,4,0,Camp Nou,Con público
+2022-23,2023-05-02 19:30,Local,Osasuna,1,0,Camp Nou,Con público
+2022-23,2023-05-14 21:00,Visitante,Espanol,4,2,,
+2022-23,2023-05-20 21:00,Local,Sociedad,1,2,Camp Nou,Con público
+2022-23,2023-05-23 22:00,Visitante,Valladolid,1,3,,
+2022-23,2023-05-28 19:00,Local,Mallorca,3,0,Camp Nou,Con público
+2022-23,2023-06-04 21:00,Visitante,Celta,1,2,,
+2023-24,2023-08-13 21:30,Visitante,Getafe,0,0,,
+2023-24,2023-08-20 19:30,Local,Cadiz,2,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2023-08-27 17:30,Visitante,Villarreal,4,3,,
+2023-24,2023-09-03 21:00,Visitante,Osasuna,2,1,,
+2023-24,2023-09-16 21:00,Local,Betis,5,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2023-09-23 18:30,Local,Celta,3,2,Estadi Olímpic Lluís Companys,Con público
+2023-24,2023-09-26 21:30,Visitante,Mallorca,2,2,,
+2023-24,2023-09-29 21:00,Local,Sevilla,1,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2023-10-08 21:00,Visitante,Granada,2,2,,
+2023-24,2023-10-22 21:00,Local,Ath Bilbao,1,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2023-10-28 16:15,Local,Real Madrid,1,2,Estadi Olímpic Lluís Companys,Con público
+2023-24,2023-11-04 21:00,Visitante,Sociedad,1,0,,
+2023-24,2023-11-12 16:15,Local,Alaves,2,1,Estadi Olímpic Lluís Companys,Con público
+2023-24,2023-11-25 14:00,Visitante,Vallecano,1,1,,
+2023-24,2023-12-03 21:00,Local,Ath Madrid,1,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2023-12-10 21:00,Local,Girona,2,4,Estadi Olímpic Lluís Companys,Con público
+2023-24,2023-12-16 21:00,Visitante,Valencia,1,1,,
+2023-24,2023-12-20 19:00,Local,Almeria,3,2,Estadi Olímpic Lluís Companys,Con público
+2023-24,2024-01-04 21:30,Visitante,Las Palmas,2,1,,
+2023-24,2024-01-21 18:30,Visitante,Betis,4,2,,
+2023-24,2024-01-27 18:30,Local,Villarreal,3,5,Estadi Olímpic Lluís Companys,Con público
+2023-24,2024-01-31 19:00,Local,Osasuna,1,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2024-02-03 18:30,Visitante,Alaves,3,1,,
+2023-24,2024-02-11 21:00,Local,Granada,3,3,Estadi Olímpic Lluís Companys,Con público
+2023-24,2024-02-17 18:30,Visitante,Celta,2,1,,
+2023-24,2024-02-24 16:15,Local,Getafe,4,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2024-03-03 21:00,Visitante,Ath Bilbao,0,0,,
+2023-24,2024-03-08 21:00,Local,Mallorca,1,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2024-03-17 21:00,Visitante,Ath Madrid,3,0,,
+2023-24,2024-03-30 21:00,Local,Las Palmas,1,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2024-04-13 21:00,Visitante,Cadiz,1,0,,
+2023-24,2024-04-21 21:00,Visitante,Real Madrid,2,3,,
+2023-24,2024-04-29 21:00,Local,Valencia,4,2,Estadi Olímpic Lluís Companys,Con público
+2023-24,2024-05-04 18:30,Visitante,Girona,2,4,,
+2023-24,2024-05-13 21:00,Local,Sociedad,2,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2024-05-16 21:30,Visitante,Almeria,2,0,,
+2023-24,2024-05-19 19:00,Local,Vallecano,3,0,Estadi Olímpic Lluís Companys,Con público
+2023-24,2024-05-26 21:00,Visitante,Sevilla,2,1,,
