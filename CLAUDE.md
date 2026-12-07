@@ -163,3 +163,25 @@ periodo, notebook donde se usa y transformaciones). Licencia Open Data BCN: CC B
 - **Revisión (2026):** análisis sobre el Parquet completo con Polars *lazy*; es el **análisis de referencia**.
 - Se conservan ambos a propósito (README sección "Why there are two analyses" y notas de contexto al inicio de
   `Sample 10k.ipynb` y `analisis dataset completo.ipynb`). Mantener este relato en cualquier cambio.
+
+## 7.ª iteración (dic-2026): gráficos que faltaban
+
+- `analisis dataset completo.ipynb` 5.3–5.4: evolución mensual por distrito (confinamiento marcado) y estacionalidad.
+  Solo se descarta junio de 2024 (minutos del 1/06 en hora local). **No subir el umbral**: marzo y abril de 2020 tienen
+  menos registros por el confinamiento y deben mantenerse. Sección 8: gráfico de barras muestra vs completo.
+- `analisis demografico.ipynb`: altitud añadida al selector del mapa; sección 6 ahora compara terciles de las 4 variables
+  (`grupos_barrios_completo.html`, sustituye a `densidad_grupos_completo.html`); gráfico de coeficientes del modelo
+  (`modelo_coeficientes_completo.html`). Terciles: altitud 13,4/16,2/19,9 (ε² 0,22), renta 13,7/15,2/16,7 (ε² 0,06).
+- README principal: listado por temas (contexto, tiempo, diferencias, demografía, eventos, muestra vs completo); el de
+  `Graphics/` lista los 26 gráficos. Comprobar siempre que no haya enlaces rotos ni gráficos sin enlazar.
+
+## Estructura de los listados de gráficos (decisión de la autora)
+
+- **README principal ("Key charts"):** solo los gráficos que respaldan las conclusiones (10), agrupados por
+  conclusión (1. distrito · 2. hora y estacionalidad · 3. altitud y renta · 4. densidad · 5. eventos · 6. muestra vs
+  completo), con nombre de archivo. Si cambian las conclusiones, revisar esta selección.
+- **`Graphics/README.md`:** los 26 gráficos que existen, cada uno con su **nombre de archivo exacto** (`` `archivo.html` ``),
+  agrupados por origen (1. Dataset completo · 2. Sample 10k · 3. Listado de estaciones 2025) y dentro por variable;
+  al principio, tabla de orígenes y un **índice variable → archivos** (los gráficos multivariable salen en varias filas).
+- Al añadir o renombrar un gráfico: actualizar ambos listados y comprobar que todo `Graphics/*.html` aparece una vez
+  en `Graphics/README.md` y que no hay enlaces rotos.

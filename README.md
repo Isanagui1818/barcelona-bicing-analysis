@@ -79,7 +79,9 @@ every hour of the day.
 **2. When: daily routines shape the hourly profile.** The time of day has a
 smaller effect (ε² = 0.01). On working days usage is lowest at 4:00–5:00, rises
 with the morning commute (7:00–8:00) and peaks at 18:00; weekends follow a
-flatter curve.
+flatter curve. Across the year usage is fairly stable (slightly higher in summer
+and autumn), except during the 2020 COVID lockdown, when estimated usage fell
+to its lowest level.
 
 **3. Altitude matters most, income adds a smaller effect of its own.** At
 district level (n = 10) the income–usage correlation was not significant
@@ -126,32 +128,31 @@ per station.
 # Final project presentation:
 - [Final project presentation](https://www.canva.com/design/DAGmCY6ezpQ/jewSJEZVutvoF-PRD4fX7Q/edit?utm_content=DAGmCY6ezpQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
-# Interactive charts — full dataset (2020–2024, 217M records)
+# Key charts
 
-**Usage patterns**
-- [Hourly usage profile by district: weekdays vs weekends — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/perfil_horario_distritos_completo.html)
-- [Bike usage heat map by station and hour — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Mapa_de_calor_uso_bicis_completo.html)
-- [Boxplot: estimated usage by district income level — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/diagrama_cajas_grupos_renta_completo.html)
+The 10 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
 
-**Significant differences between districts (Kruskal-Wallis + Dunn test, hour by hour)**
-- [Matrix of significant differences between districts — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso_completo.html)
-- [Network graph of significant differences between districts — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grafo_red_distritos_completo.html)
-- [Map: significant differences between districts, hour by hour — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_diferencias_distritos_por_hora_completo.html)
+**1. Where: the district is what matters most**
+- [Matrix of significant differences between districts, hour by hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso_completo.html) · `Distritos_por_promedio_de_uso_completo.html`
+- [Bike usage heat map by station and hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Mapa_de_calor_uso_bicis_completo.html) · `Mapa_de_calor_uso_bicis_completo.html`
 
-**Special events: public holidays and FC Barcelona home matches**
-- [Calendar of daily usage vs usual, with holidays and Barça matches — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/calendario_eventos_completo.html)
-- [Usage change on each weekday holiday — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/festivos_variacion_uso_completo.html)
-- [Hourly profile: weekday holiday vs working day vs Sunday — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/festivos_perfil_horario_completo.html)
-- [Bicing stations within 800 m of the Barça stadiums — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/estaciones_estadios_completo.html)
-- [Usage near the stadium around Barça home matches (with vs without fans) — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/partidos_barca_completo.html)
+**2. When: daily routines and the time of year**
+- [Hourly usage profile by district: weekdays vs weekends](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/perfil_horario_distritos_completo.html) · `perfil_horario_distritos_completo.html`
+- [Seasonality: average usage by month of the year (2020 COVID lockdown visible)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/estacionalidad_mensual_completo.html) · `estacionalidad_mensual_completo.html`
 
-**Demographics by neighbourhood: income, population density and housing**
-- [Neighbourhood map: population density, housing density, income, usage and residents per station — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_barrios_demografia_completo.html)
-- [Usage by neighbourhood vs income, population density, housing density and altitude — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/dispersion_barrios_demografia_completo.html)
-- [Usage per station by neighbourhood density level (low / medium / high) — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/densidad_grupos_completo.html)
-- [Weekday hourly profile by neighbourhood population density — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/densidad_perfil_horario_completo.html)
+**3. Altitude matters most, income adds a smaller effect of its own**
+- [Joint regression: weight of altitude, income and density (coefficients with confidence intervals)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/modelo_coeficientes_completo.html) · `modelo_coeficientes_completo.html`
+- [Usage by low / medium / high level of altitude, income, population density and housing density](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grupos_barrios_completo.html) · `grupos_barrios_completo.html`
 
-Charts from the 10k sample analysis and the station maps: [`Graphics/README.md`](Graphics/README.md).
+**4. Population and housing density shape the daily rhythm**
+- [Weekday hourly profile by population density (residential origins vs destinations)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/densidad_perfil_horario_completo.html) · `densidad_perfil_horario_completo.html`
+
+**5. Special events**
+- [Hourly profile: weekday public holiday vs working day vs Sunday](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/festivos_perfil_horario_completo.html) · `festivos_perfil_horario_completo.html`
+- [Usage near the stadium around Barça home matches (with vs without fans)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/partidos_barca_completo.html) · `partidos_barca_completo.html`
+
+**6. The original sample vs the full dataset**
+- [Average usage by district: 10k sample vs full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/comparacion_muestra_completo.html) · `comparacion_muestra_completo.html`
 
 # Data sources
 
