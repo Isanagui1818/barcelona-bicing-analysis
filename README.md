@@ -11,22 +11,48 @@ to enable merging all years into a single dataset. Given the data volume,
 the resulting file was compiled into **Parquet format**, significantly
 reducing load and processing times compared to working with CSV files.
 
-## Stratified Sampling
+## Why there are two analyses: the original sample and the full-dataset review
 
-Processing the full dataset for heat map generation was not feasible in
-memory. A **10,000-record sample** was built using stratification criteria
-by neighbourhood, time of day, and month of year, ensuring the sample
-remained representative of real usage patterns.
+This repository contains two versions of the same analysis, kept side by side on purpose.
 
-## Full-Dataset Analysis Without Sampling
+**1. Original project (2025): a 10,000-record sample.** The project was the
+final assignment of a data analytics course and had a tight deadline. The
+223 million records had already been consolidated into a Parquet file, but
+there was not enough time to make the maps and statistical tests run on the
+full dataset with the tools used then (pandas, which loads everything into
+memory). To deliver on time, the analysis was carried out on a **10,000-record
+sample**, randomised as carefully as possible (taking into account the
+neighbourhood, the time of day and the month) so as not to lose
+representativeness. This is the version that was presented and graded.
 
-The analysis was later repeated on the **whole Parquet file (223 million
-records)**. Polars reads it lazily and aggregates it by station and hour in a
-few seconds without loading it into memory, so maps and statistical tests can
-be built from the full 2020–2024 period. Timestamps are converted from UTC to
-Barcelona local time. The sample ranked the districts almost exactly like the
-full dataset (rank correlation 0.98–1.00), but it was too small to study hourly
-patterns.
+**2. Project review (2026): the full dataset.** When reviewing the project,
+the whole analysis was rebuilt directly on the **Parquet file with all the
+records**. Using Polars, the file is read lazily and aggregated by station and
+hour in a few seconds without loading it into memory, so sampling is no longer
+needed: the full analysis runs in under a minute. The review also:
+- fixed several issues in the original analysis (times converted from UTC to
+  Barcelona local time, hours without data no longer filled with zeros, the
+  income merge that dropped three districts, and the usage proxy, which was
+  calculated the other way round);
+- added new analyses that the sample could not support: hourly profiles,
+  special events (public holidays and FC Barcelona matches) and
+  neighbourhood-level demographics.
+
+**Why both are kept.** The sample notebook documents the original work and
+how the project has evolved. Comparing both shows what the sample got right
+and where it fell short: it ranked the districts almost exactly like the full
+dataset (rank correlation 0.98–1.00), but it only covered January–May 2024 and
+had less than one record per station and hour, too little to study hourly
+patterns or events. **The full-dataset notebooks are the reference
+analysis**; the conclusions below are based on them.
+
+| | Original analysis | Review |
+|---|---|---|
+| Data | 10,000-record sample | All 217 million valid records (Parquet) |
+| Period | January–May 2024 | January 2020 – May 2024 |
+| Tools | pandas | Polars (lazy) + pandas |
+| Notebook | `Script/Sample 10K/Sample 10k.ipynb` | `analisis dataset completo.ipynb`, `analisis eventos.ipynb`, `analisis demografico.ipynb` |
+| Charts | `Graphics/*.html` without suffix (labelled *Sample 10k*) | `Graphics/*_completo.html` (labelled *Full dataset*) |
 
 ## Proxy Variable and Methodological Limitation
 

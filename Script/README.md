@@ -6,7 +6,7 @@ Cleaning and exploratory analysis were carried out on the full Bicing dataset (~
 The raw monthly CSV files (~15 GB, from Open Data BCN) are not included in the repository.
 
 ## `Sample 10K/`: visualisations and statistical tests
-The full dataset was too large for my computer to generate some of the charts. To solve this, I created a random sample of 10,000 records that takes into account the **neighbourhood**, the **time of day** and the **month of the year**, to keep it as representative as possible.
+This is the **original analysis** of the final project (2025). The deadline was tight and, although the full dataset was already in a Parquet file, there was not enough time to make the charts and tests run on all the records with pandas. To deliver on time, I created a random sample of 10,000 records that takes into account the **neighbourhood**, the **time of day** and the **month of the year**, to keep it as representative as possible. In the 2026 review the analysis was rebuilt on the full dataset (`analisis dataset completo.ipynb`, now the reference analysis); this notebook is kept, with the review's corrections, to document the original work and to compare both results.
 
 This folder contains:
 - `Sample 10k.ipynb`: maps, hourly heat map and statistical tests (Kruskal-Wallis, Dunn and Spearman) comparing districts and income levels. It runs as-is with the files below.

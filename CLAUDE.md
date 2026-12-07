@@ -155,3 +155,11 @@ salidas Plotly, pesadas e invisibles en GitHub). El exploratorio se guarda sin s
 
 Cada dato nuevo que se use debe añadirse a la tabla **Data sources** del README principal (fuente con enlace,
 periodo, notebook donde se usa y transformaciones). Licencia Open Data BCN: CC BY 4.0.
+
+## Relato del proyecto: dos análisis a la vez
+
+- **Original (2025):** muestra de 10k (plazo ajustado; el Parquet existía pero no hubo tiempo de hacerlo funcionar con
+  pandas en memoria). Muestra aleatorizada por barrio, hora y mes. Es la versión presentada y evaluada.
+- **Revisión (2026):** análisis sobre el Parquet completo con Polars *lazy*; es el **análisis de referencia**.
+- Se conservan ambos a propósito (README sección "Why there are two analyses" y notas de contexto al inicio de
+  `Sample 10k.ipynb` y `analisis dataset completo.ipynb`). Mantener este relato en cualquier cambio.
