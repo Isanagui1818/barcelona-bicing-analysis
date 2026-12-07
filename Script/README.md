@@ -20,8 +20,15 @@ This folder contains:
 The same analysis as `Sample 10k.ipynb`, run directly on the **Parquet file with all ~223 million records (2020–2024)**. Instead of loading the data into memory, Polars reads the Parquet lazily and aggregates it by station and hour in a few seconds; maps and statistical tests only need that aggregated table (~12,000 rows). It also converts timestamps from UTC to Barcelona local time, keeps only stations in service, adds weekday/weekend hourly profiles and effect sizes, and compares the results of the sample with the full dataset.
 
 ## Interactive charts: significant differences between districts (Dunn test)
-- [Matrix of differences by time slot](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso.html)
-- [Network graph of districts](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grafo_red_distritos.html)
-- [Map of differences between districts, hour by hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_diferencias_distritos_por_hora.html)
+
+Full dataset (2020–2024):
+- [Significant differences between districts (Dunn test matrix) — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso_completo.html)
+- [Network graph of significant differences between districts — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grafo_red_distritos_completo.html)
+- [Map: significant differences between districts, hour by hour — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_diferencias_distritos_por_hora_completo.html)
+
+Sample 10k (January–May 2024):
+- [Significant differences between districts (Dunn test matrix) — Sample 10k](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso.html)
+- [Network graph of significant differences between districts — Sample 10k](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grafo_red_distritos.html)
+- [Map: significant differences between districts, hour by hour — Sample 10k](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_diferencias_distritos_por_hora.html)
 
 All charts: [`Graphics/README.md`](../Graphics/README.md). To run the notebooks: `pip install -r ../requirements.txt`.
