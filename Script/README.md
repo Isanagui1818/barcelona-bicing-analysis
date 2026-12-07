@@ -1,15 +1,24 @@
 # Scripts
 
 ## `analisis exploratorio.ipynb`: data cleaning and exploratory analysis
-Cleaning and exploratory analysis were carried out on the full Bicing dataset: the annual files are combined, null values are removed and the result is saved in Parquet format.
+Cleaning and exploratory analysis were carried out on the full Bicing dataset (~223 million records, 2020–2024): the monthly files are combined into one dataframe per year, empty columns and null values are removed and the result is saved in Parquet format. It also includes the first charts by district (stations map and monthly evolution of free docks).
+
+The raw monthly CSV files (~15 GB, from Open Data BCN) are not included in the repository.
 
 ## `Sample 10K/`: visualisations and statistical tests
 The full dataset was too large for my computer to generate some of the charts. To solve this, I created a random sample of 10,000 records that takes into account the **neighbourhood**, the **time of day** and the **month of the year**, to keep it as representative as possible.
 
 This folder contains:
-- `Sample 10k.ipynb`: charts and statistical tests (Kruskal-Wallis and Dunn)
+- `Sample 10k.ipynb`: maps, hourly heat map and statistical tests (Kruskal-Wallis, Dunn and Spearman) comparing districts and income levels. It runs as-is with the files below.
 - `dataframe_consolidado_sample_10k.csv`: the sample
 - `Informacio_Estacions_Bicing_2025.csv`: station information
 - `districtes.geojson`: Barcelona district boundaries
 
 **Limitation:** the sample included here mainly covers January to May 2024, so the results should not be generalised to the whole year or to earlier years.
+
+## Interactive charts: significant differences between districts (Dunn test)
+- [Matrix of differences by time slot](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso.html)
+- [Network graph of districts](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grafo_red_distritos.html)
+- [Map of differences between districts, hour by hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_diferencias_distritos_por_hora.html)
+
+All charts: [`Graphics/README.md`](../Graphics/README.md). To run the notebooks: `pip install -r ../requirements.txt`.

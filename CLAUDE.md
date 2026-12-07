@@ -1,0 +1,96 @@
+# Proyecto Capstone — Análisis Bicing Barcelona (repo público `barcelona-bicing-analysis`)
+
+Proyecto final (Sprint 10, IT Academy Data Analytics, nota 10) sobre el uso del Bicing y su
+relación con la renta de los distritos. **Repo público en GitHub y portfolio para recruiters**:
+todo lo que se edite (código, markdown, nombres) debe verse profesional. GitHub Pages sirve `Graphics/`.
+El repo se renombró en GitHub a `barcelona-bicing-analysis` (la carpeta local sigue siendo `analisis-bicing/`).
+La autora también edita los README directamente en GitHub: hacer `git fetch` antes de trabajar.
+
+## Estructura
+
+| Ruta | Qué es |
+|---|---|
+| `Script/Sample 10K/Sample 10k.ipynb` | **Notebook principal**: análisis sobre la muestra de 10k. Autocontenido (CSV + GeoJSON en la misma carpeta). |
+| `Script/analisis exploratorio.ipynb` | Pipeline del dataset completo (~223M filas, 2020–2024) → Parquet + gráficos de docks por distrito. |
+| `Graphics/*.html` | Gráficos interactivos publicados (`https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/<archivo>.html`). La carpeta se llama **`Graphics`**, no `Gráficos`. |
+| `requirements.txt` | Dependencias (pandas, geopandas, plotly, scipy, scikit-posthocs, networkx, pyarrow). |
+
+Fuera del repo (carpeta padre `Sprint 10 Capston project/`): `Datos bicing/` (~15 GB, 54 CSV mensuales
++ `dataframe_consolidado.parquet` de 1,6 GB), una copia antigua de trabajo de los notebooks, la
+presentación y el `.docx`. Los notebooks del repo son la versión canónica.
+
+## Rutas (nunca rutas absolutas)
+
+- Sample 10k: `BASE_DIR = Path().resolve()` (carpeta del notebook); `GRAPHICS_DIR = BASE_DIR.parents[1] / 'Graphics'`;
+  `RUTA_ESTACIONES`, `RUTA_MUESTRA`, `RUTA_DISTRITOS`.
+- Exploratorio: `carpeta_origen = $BICING_DATA_DIR` o, por defecto, `<padre del repo>/Datos bicing`;
+  `RUTA_PARQUET = carpeta_origen / 'dataframe_consolidado.parquet'`.
+- Exportar HTML: `EXPORTAR_HTML = False` + `guardar_html(fig, nombre)` → escribe en `Graphics/` solo si es True.
+
+## Estructura del notebook Sample 10k (secciones numeradas)
+
+1 Configuración (imports, rutas, `COLORES_DISTRITOS`, `hex_to_rgba`, `capa_distritos`) ·
+2 Carga y preparación (`Info_bicing_csv`, `dataframe_consolidado`, `distritos_gdf` = geometría original
+para `sjoin`, `distritos_mapa` = simplificada 0.0001 para dibujar, `dataframe_consolidado_unido` con
+`hora` y `bicis_en_uso`) · 3 Exploración visual · 4 `tabla_final` / `df_renta` / `tabla_final_renta` ·
+5 Contraste de hipótesis (`grupos_por`, `ALPHA`) · 6 Visualización de diferencias (`data_significativos`) ·
+7 Conclusiones / limitaciones / próximos pasos. Cada gráfico lleva un enlace a su HTML publicado
+(GitHub no renderiza Plotly).
+
+## Datos y método
+
+- **Supuesto del proyecto (decisión de la autora):** cada anclaje libre = una bici en uso →
+  `bicis_en_uso = num_docks_available`. Limitaciones conocidas y explicadas en la exposición: reposición con
+  furgonetas, uso real desconocido, huecos libres de base (una estación nunca está al 100 %) y orografía
+  (las estaciones altas se vacían). Con datos reales de trayectos se podría prever la reposición por estación.
+  ⚠️ Hasta dic-2026 el código calculaba `capacity − num_docks_available` (= bicis aparcadas, r = 0,97 con
+  `num_bikes_available`), es decir, lo contrario del supuesto. Ya corregido.
+- `last_updated` llega como texto del CSV → `pd.to_datetime` antes de `.dt.hour`.
+- Pipeline: uso medio por estación/hora → distrito por `gpd.sjoin` → Kruskal-Wallis → Dunn (Bonferroni).
+- `data_significativos` (pares con p<0.05 **por hora**) se calcula en el apartado 5.5.
+- Una conexión entre distritos = uso **significativamente distinto**, NO parecido.
+- En `Datos bicing/` hay un CSV de renta (`2021_renda_...csv`); el exploratorio solo lee `*BicingNou_ESTACIONS.csv`.
+
+## Convenciones de gráficos (Plotly)
+
+- Paleta de distritos: diccionario `COLOR_DISTRITO` (nombre → color, en orden alfabético: Ciutat Vella `#000000`,
+  Eixample `#377EB8`, Gràcia `#DB6D00`, Horta-Guinardó `#490092`, Les Corts `#F100F1`, Nou Barris `#FFFF33`,
+  Sant Andreu `#A65628`, Sant Martí `#F781BF`, Sants-Montjuïc `#FFB900`, Sarrià-Sant Gervasi `#66A61E`).
+  Asignar siempre por nombre (`color_discrete_map`), nunca por posición.
+- Mapas sin `map_style` (cartografía por defecto), distritos con alpha 0.25–0.3, `autosize=True`, sin `width`/`height` fijos.
+- Tooltips con `hovertemplate` + `<extra></extra>`.
+- El mapa de geolocalización es la estética de referencia para los demás mapas.
+
+## Regla de trabajo: verificar equivalencia
+
+Cuando se pida "optimizar sin cambiar el comportamiento", ejecutar el notebook antes y después
+(nbclient, `PLOTLY_RENDERER=plotly_mimetype`) y comparar salidas de texto y el JSON de cada figura.
+Así se hizo en la optimización de dic-2026: estadísticos y las 7 + 6 figuras idénticos.
+El exploratorio se verifica con un subconjunto (p. ej. `head -n 3001` de cada CSV) vía `BICING_DATA_DIR`.
+Python con todas las dependencias: `py -3.13` (+ scikit-posthocs y networkx); `python` (3.14) da segfault con geopandas.
+
+Salidas guardadas: Sample 10k se guarda **ejecutado, solo con salidas de texto** (se eliminan las
+salidas Plotly, pesadas e invisibles en GitHub). El exploratorio se guarda sin salidas.
+
+## Corregido (dic-2026, 2.ª iteración)
+
+- **Proxy alineado con el supuesto** (`num_docks_available`). Cambian todos los resultados de uso:
+  horas KW p = 0,39 (no sig.) · distritos KW = 140,6, p < 0,001 · renta alta > renta baja (KW = 50,2, mediana 7,5 vs 4) ·
+  Spearman renta–uso por distrito ρ = 0,64, p = 0,048 · 19 pares significativos en 9 horas (6, 11, 12, 14, 15, 16, 19, 22, 23 h).
+  Sarrià-Sant Gervasi y Les Corts = más uso estimado y más singulares en el grafo; Ciutat Vella = el que menos.
+- Merge de renta: `df_renta` usa los nombres del GeoJSON + `assert` de que no se pierden filas (antes se perdían 3 distritos).
+- Tooltips del mapa de calor: `custom_data` de px + `hovertemplate` aplicado a la traza y a cada `frame`.
+- Paleta única `COLOR_DISTRITO` (referencia = mapa 6.1 del exploratorio) en todos los gráficos con distritos
+  de ambos notebooks. El grafo colorea los nodos por grado, no por distrito.
+- 5.4: Spearman renta–uso medio a nivel distrito (sustituye a un Kruskal-Wallis sin sentido sobre la renta).
+- 5.5: `data_significativos` se calcula (KW por hora → Dunn Bonferroni). Con el proxy antiguo reproducía
+  exactamente los 14 pares que estaban escritos a mano.
+- Feedback del profesor: tabla KW vs Dunn (sección 5) y degradado por p-valor mínimo en la matriz 6.1.
+- Sección 7 (conclusiones, limitaciones) y "Key Finding" del README reescritos con los nuevos resultados.
+- `Graphics/` regenerados: calor, boxplot, matriz Dunn, grafo y mapa por hora (geolocalización y barras no cambian).
+
+## Pendiente
+
+- Las observaciones estación×hora no son independientes (24 por estación): los p-valores a nivel de fila son
+  optimistas (documentado en limitaciones; un análisis más robusto agregaría por estación).
+- Exploratorio: no se ha ejecutado con los datos completos tras los cambios (verificado con un subconjunto).
