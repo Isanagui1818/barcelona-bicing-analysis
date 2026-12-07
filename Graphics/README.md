@@ -26,6 +26,15 @@ From [`analisis eventos.ipynb`](../Script/analisis%20eventos.ipynb).
 - [Bicing stations within 800 m of the Barça stadiums — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/estaciones_estadios_completo.html)
 - [Usage near the stadium around Barça home matches (with vs without fans) — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/partidos_barca_completo.html)
 
+## Demographics by neighbourhood — full dataset (2020–2024)
+
+From [`analisis demografico.ipynb`](../Script/analisis%20demografico.ipynb). The neighbourhood map has a selector to switch between variables.
+
+- [Neighbourhood map: population density, housing density, income, usage and residents per station — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_barrios_demografia_completo.html)
+- [Usage by neighbourhood vs income, population density, housing density and altitude — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/dispersion_barrios_demografia_completo.html)
+- [Usage per station by neighbourhood density level (low / medium / high) — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/densidad_grupos_completo.html)
+- [Weekday hourly profile by neighbourhood population density — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/densidad_perfil_horario_completo.html)
+
 ## Sample 10k (January–May 2024)
 
 - [Bike usage heat map by station and hour — Sample 10k](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Mapa_de_calor_uso_bicis.html)
@@ -38,3 +47,5 @@ From [`analisis eventos.ipynb`](../Script/analisis%20eventos.ipynb).
 
 - [Bicing stations geolocation — Station list 2025](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Geolocalizacion_estaciones_bicing.html)
 - [Number of Bicing stations by district — Station list 2025](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Num_estaciones_bicing_interactivo.html)
+
+Data sources for every dataset used: see the [Data sources](../README.md#data-sources) section of the main README.

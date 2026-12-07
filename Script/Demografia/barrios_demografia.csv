@@ -1,0 +1,366 @@
+año,codi_districte,nom_districte,codi_barri,nom_barri,poblacion,viviendas,renta_persona
+2020,1,Ciutat Vella,1,el Raval,48180,23202,12125.0
+2020,1,Ciutat Vella,2,el Barri Gòtic,21715,10353,16356.0
+2020,1,Ciutat Vella,3,la Barceloneta,15112,9145,15779.0
+2020,1,Ciutat Vella,4,"Sant Pere, Santa Caterina i la Ribera",23241,14481,17222.0
+2020,2,Eixample,5,el Fort Pienc,33473,15168,21714.0
+2020,2,Eixample,6,la Sagrada Família,52252,26513,21379.0
+2020,2,Eixample,7,la Dreta de l'Eixample,44298,25390,26353.0
+2020,2,Eixample,8,l'Antiga Esquerra de l'Eixample,43143,23532,25398.0
+2020,2,Eixample,9,la Nova Esquerra de l'Eixample,58648,29766,23759.0
+2020,2,Eixample,10,Sant Antoni,38958,19488,21220.0
+2020,3,Sants-Montjuïc,11,el Poble-sec,40188,18569,16088.0
+2020,3,Sants-Montjuïc,12,la Marina del Prat Vermell,1227,776,14335.0
+2020,3,Sants-Montjuïc,13,la Marina de Port,31352,13335,16589.0
+2020,3,Sants-Montjuïc,14,la Font de la Guatlla,10377,4917,19980.0
+2020,3,Sants-Montjuïc,15,Hostafrancs,16203,8038,18912.0
+2020,3,Sants-Montjuïc,16,la Bordeta,19567,8839,19497.0
+2020,3,Sants-Montjuïc,17,Sants - Badal,24938,11746,18775.0
+2020,3,Sants-Montjuïc,18,Sants,43763,21045,20935.0
+2020,4,Les Corts,19,les Corts,46731,23114,26525.0
+2020,4,Les Corts,20,la Maternitat i Sant Ramon,23968,11738,24181.0
+2020,4,Les Corts,21,Pedralbes,11936,6099,34248.0
+2020,5,Sarrià-Sant Gervasi,22,"Vallvidrera, el Tibidabo i les Planes",4710,3044,24387.0
+2020,5,Sarrià-Sant Gervasi,23,Sarrià,25242,12655,31111.0
+2020,5,Sarrià-Sant Gervasi,24,les Tres Torres,16644,7034,36340.0
+2020,5,Sarrià-Sant Gervasi,25,Sant Gervasi - la Bonanova,26245,12658,32037.0
+2020,5,Sarrià-Sant Gervasi,26,Sant Gervasi - Galvany,47976,25097,31892.0
+2020,5,Sarrià-Sant Gervasi,27,el Putxet i el Farró,30340,16314,26729.0
+2020,6,Gràcia,28,Vallcarca i els Penitents,16348,9040,23773.0
+2020,6,Gràcia,29,el Coll,7617,3959,19734.0
+2020,6,Gràcia,30,la Salut,13478,6890,23478.0
+2020,6,Gràcia,31,la Vila de Gràcia,50926,30894,22732.0
+2020,6,Gràcia,32,el Camp d'en Grassot i Gràcia Nova,35483,18403,23447.0
+2020,7,Horta-Guinardó,33,el Baix Guinardó,26180,12508,20676.0
+2020,7,Horta-Guinardó,34,Can Baró,9331,4839,19490.0
+2020,7,Horta-Guinardó,35,el Guinardó,37584,18820,20203.0
+2020,7,Horta-Guinardó,36,la Font d'en Fargues,9544,5323,23432.0
+2020,7,Horta-Guinardó,37,el Carmel,32512,15508,15193.0
+2020,7,Horta-Guinardó,38,la Teixonera,11927,5983,16710.0
+2020,7,Horta-Guinardó,39,Sant Genís dels Agudells,7390,3469,17361.0
+2020,7,Horta-Guinardó,40,Montbau,5172,2562,19135.0
+2020,7,Horta-Guinardó,41,la Vall d'Hebron,5886,2655,22594.0
+2020,7,Horta-Guinardó,42,la Clota,709,419,19510.0
+2020,7,Horta-Guinardó,43,Horta,28363,13491,19930.0
+2020,8,Nou Barris,44,Vilapicina i la Torre Llobeta,26083,12267,18727.0
+2020,8,Nou Barris,45,Porta,27813,11507,16911.0
+2020,8,Nou Barris,46,el Turó de la Peira,16229,7059,14180.0
+2020,8,Nou Barris,47,Can Peguera,2274,1047,13205.0
+2020,8,Nou Barris,48,la Guineueta,15420,6801,18914.0
+2020,8,Nou Barris,49,Canyelles,6869,2919,17579.0
+2020,8,Nou Barris,50,les Roquetes,16394,7083,13150.0
+2020,8,Nou Barris,51,Verdun,12798,5918,14138.0
+2020,8,Nou Barris,52,la Prosperitat,27026,12197,15644.0
+2020,8,Nou Barris,53,la Trinitat Nova,7669,3650,12570.0
+2020,8,Nou Barris,54,Torre Baró,2925,1700,11913.0
+2020,8,Nou Barris,55,Ciutat Meridiana,11091,3957,10877.0
+2020,8,Nou Barris,56,Vallbona,1421,845,12414.0
+2020,9,Sant Andreu,57,la Trinitat Vella,10487,4195,12250.0
+2020,9,Sant Andreu,58,Baró de Viver,2625,1112,12373.0
+2020,9,Sant Andreu,59,el Bon Pastor,13652,5097,15380.0
+2020,9,Sant Andreu,60,Sant Andreu,58508,29217,20685.0
+2020,9,Sant Andreu,61,la Sagrera,29608,13493,19305.0
+2020,9,Sant Andreu,62,el Congrés i els Indians,14726,7056,19171.0
+2020,9,Sant Andreu,63,Navas,22457,10273,19584.0
+2020,10,Sant Martí,64,el Camp de l'Arpa del Clot,39136,19958,20240.0
+2020,10,Sant Martí,65,el Clot,27082,12420,19814.0
+2020,10,Sant Martí,66,el Parc i la Llacuna del Poblenou,15943,7594,20984.0
+2020,10,Sant Martí,67,la Vila Olímpica del Poblenou,9385,4653,28491.0
+2020,10,Sant Martí,68,el Poblenou,34436,16638,21686.0
+2020,10,Sant Martí,69,Diagonal Mar i el Front Marítim del Poblenou,13526,6296,24372.0
+2020,10,Sant Martí,70,el Besòs i el Maresme,25705,9763,13191.0
+2020,10,Sant Martí,71,Provençals del Poblenou,21319,8780,19342.0
+2020,10,Sant Martí,72,Sant Martí de Provençals,26168,11694,18135.0
+2020,10,Sant Martí,73,la Verneda i la Pau,28878,13067,16545.0
+2021,1,Ciutat Vella,1,el Raval,48688,23349,13559.0
+2021,1,Ciutat Vella,2,el Barri Gòtic,22850,10484,17497.0
+2021,1,Ciutat Vella,3,la Barceloneta,15125,9223,17621.0
+2021,1,Ciutat Vella,4,"Sant Pere, Santa Caterina i la Ribera",23009,14612,18478.0
+2021,2,Eixample,5,el Fort Pienc,33445,15386,23115.0
+2021,2,Eixample,6,la Sagrada Família,52164,27051,22724.0
+2021,2,Eixample,7,la Dreta de l'Eixample,44088,26618,26288.0
+2021,2,Eixample,8,l'Antiga Esquerra de l'Eixample,43046,24175,25961.0
+2021,2,Eixample,9,la Nova Esquerra de l'Eixample,57906,30107,24984.0
+2021,2,Eixample,10,Sant Antoni,38700,20120,22586.0
+2021,3,Sants-Montjuïc,11,el Poble-sec,40204,19216,17647.0
+2021,3,Sants-Montjuïc,12,la Marina del Prat Vermell,1356,843,15942.0
+2021,3,Sants-Montjuïc,13,la Marina de Port,31092,13332,18237.0
+2021,3,Sants-Montjuïc,14,la Font de la Guatlla,10239,5072,21195.0
+2021,3,Sants-Montjuïc,15,Hostafrancs,16102,8192,20333.0
+2021,3,Sants-Montjuïc,16,la Bordeta,19451,8946,21059.0
+2021,3,Sants-Montjuïc,17,Sants - Badal,24903,11876,20402.0
+2021,3,Sants-Montjuïc,18,Sants,43679,21295,22386.0
+2021,4,Les Corts,19,les Corts,45943,23309,27083.0
+2021,4,Les Corts,20,la Maternitat i Sant Ramon,23825,11791,25050.0
+2021,4,Les Corts,21,Pedralbes,11808,6105,30926.0
+2021,5,Sarrià-Sant Gervasi,22,"Vallvidrera, el Tibidabo i les Planes",4760,3069,25392.0
+2021,5,Sarrià-Sant Gervasi,23,Sarrià,24769,12714,30311.0
+2021,5,Sarrià-Sant Gervasi,24,les Tres Torres,16356,7072,34109.0
+2021,5,Sarrià-Sant Gervasi,25,Sant Gervasi - la Bonanova,25984,12707,31337.0
+2021,5,Sarrià-Sant Gervasi,26,Sant Gervasi - Galvany,47346,25392,30708.0
+2021,5,Sarrià-Sant Gervasi,27,el Putxet i el Farró,29986,16525,27722.0
+2021,6,Gràcia,28,Vallcarca i els Penitents,16325,9093,24904.0
+2021,6,Gràcia,29,el Coll,7688,3986,20927.0
+2021,6,Gràcia,30,la Salut,13455,6961,24612.0
+2021,6,Gràcia,31,la Vila de Gràcia,50456,31703,23714.0
+2021,6,Gràcia,32,el Camp d'en Grassot i Gràcia Nova,35352,18655,24734.0
+2021,7,Horta-Guinardó,33,el Baix Guinardó,25842,12598,22109.0
+2021,7,Horta-Guinardó,34,Can Baró,9320,4874,20776.0
+2021,7,Horta-Guinardó,35,el Guinardó,37325,18966,21590.0
+2021,7,Horta-Guinardó,36,la Font d'en Fargues,9505,5360,24872.0
+2021,7,Horta-Guinardó,37,el Carmel,32724,15534,16624.0
+2021,7,Horta-Guinardó,38,la Teixonera,12044,6001,18085.0
+2021,7,Horta-Guinardó,39,Sant Genís dels Agudells,7385,3482,18685.0
+2021,7,Horta-Guinardó,40,Montbau,5114,2562,20625.0
+2021,7,Horta-Guinardó,41,la Vall d'Hebron,5932,2655,22892.0
+2021,7,Horta-Guinardó,42,la Clota,698,416,21312.0
+2021,7,Horta-Guinardó,43,Horta,28055,13544,21051.0
+2021,8,Nou Barris,44,Vilapicina i la Torre Llobeta,25875,12306,20181.0
+2021,8,Nou Barris,45,Porta,27796,11519,18196.0
+2021,8,Nou Barris,46,el Turó de la Peira,16186,7056,15412.0
+2021,8,Nou Barris,47,Can Peguera,2215,1047,14625.0
+2021,8,Nou Barris,48,la Guineueta,15267,6801,20396.0
+2021,8,Nou Barris,49,Canyelles,6813,2920,19106.0
+2021,8,Nou Barris,50,les Roquetes,16563,7103,14342.0
+2021,8,Nou Barris,51,Verdun,12865,5934,15442.0
+2021,8,Nou Barris,52,la Prosperitat,26868,12208,17041.0
+2021,8,Nou Barris,53,la Trinitat Nova,7628,3649,13930.0
+2021,8,Nou Barris,54,Torre Baró,2923,1701,13472.0
+2021,8,Nou Barris,55,Ciutat Meridiana,11152,3957,12087.0
+2021,8,Nou Barris,56,Vallbona,1401,845,13813.0
+2021,9,Sant Andreu,57,la Trinitat Vella,10513,4198,13432.0
+2021,9,Sant Andreu,58,Baró de Viver,2653,1112,13710.0
+2021,9,Sant Andreu,59,el Bon Pastor,13730,5265,16970.0
+2021,9,Sant Andreu,60,Sant Andreu,58225,29316,22273.0
+2021,9,Sant Andreu,61,la Sagrera,29568,13520,20620.0
+2021,9,Sant Andreu,62,el Congrés i els Indians,14549,7063,20939.0
+2021,9,Sant Andreu,63,Navas,22299,10367,21191.0
+2021,10,Sant Martí,64,el Camp de l'Arpa del Clot,38838,20092,21625.0
+2021,10,Sant Martí,65,el Clot,26759,12475,21929.0
+2021,10,Sant Martí,66,el Parc i la Llacuna del Poblenou,15914,7760,22257.0
+2021,10,Sant Martí,67,la Vila Olímpica del Poblenou,9395,4657,29616.0
+2021,10,Sant Martí,68,el Poblenou,34411,16889,23156.0
+2021,10,Sant Martí,69,Diagonal Mar i el Front Marítim del Poblenou,13536,6330,24726.0
+2021,10,Sant Martí,70,el Besòs i el Maresme,26116,9764,14607.0
+2021,10,Sant Martí,71,Provençals del Poblenou,21185,8960,20793.0
+2021,10,Sant Martí,72,Sant Martí de Provençals,26229,11712,19632.0
+2021,10,Sant Martí,73,la Verneda i la Pau,28798,13077,17964.0
+2022,1,Ciutat Vella,1,el Raval,46520,23413,14782.0
+2022,1,Ciutat Vella,2,el Barri Gòtic,22748,10499,19255.0
+2022,1,Ciutat Vella,3,la Barceloneta,14342,9221,18728.0
+2022,1,Ciutat Vella,4,"Sant Pere, Santa Caterina i la Ribera",22418,14620,20012.0
+2022,2,Eixample,5,el Fort Pienc,33445,15518,24343.0
+2022,2,Eixample,6,la Sagrada Família,51402,27219,23687.0
+2022,2,Eixample,7,la Dreta de l'Eixample,44156,26941,28284.0
+2022,2,Eixample,8,l'Antiga Esquerra de l'Eixample,42365,24296,27599.0
+2022,2,Eixample,9,la Nova Esquerra de l'Eixample,57314,30230,26033.0
+2022,2,Eixample,10,Sant Antoni,38175,20130,23746.0
+2022,3,Sants-Montjuïc,11,el Poble-sec,39143,19249,18900.0
+2022,3,Sants-Montjuïc,12,la Marina del Prat Vermell,1517,940,16888.0
+2022,3,Sants-Montjuïc,13,la Marina de Port,30428,13361,18899.0
+2022,3,Sants-Montjuïc,14,la Font de la Guatlla,10359,5074,22327.0
+2022,3,Sants-Montjuïc,15,Hostafrancs,15859,8221,21390.0
+2022,3,Sants-Montjuïc,16,la Bordeta,19227,8949,21921.0
+2022,3,Sants-Montjuïc,17,Sants - Badal,24208,11915,20958.0
+2022,3,Sants-Montjuïc,18,Sants,43029,21325,23290.0
+2022,4,Les Corts,19,les Corts,45660,23328,28280.0
+2022,4,Les Corts,20,la Maternitat i Sant Ramon,23684,11782,25735.0
+2022,4,Les Corts,21,Pedralbes,11730,6107,33918.0
+2022,5,Sarrià-Sant Gervasi,22,"Vallvidrera, el Tibidabo i les Planes",4805,3069,27643.0
+2022,5,Sarrià-Sant Gervasi,23,Sarrià,24632,12842,32810.0
+2022,5,Sarrià-Sant Gervasi,24,les Tres Torres,16108,7072,37152.0
+2022,5,Sarrià-Sant Gervasi,25,Sant Gervasi - la Bonanova,25692,12766,32774.0
+2022,5,Sarrià-Sant Gervasi,26,Sant Gervasi - Galvany,47181,25461,33195.0
+2022,5,Sarrià-Sant Gervasi,27,el Putxet i el Farró,29783,16561,28486.0
+2022,6,Gràcia,28,Vallcarca i els Penitents,16082,9091,26319.0
+2022,6,Gràcia,29,el Coll,7611,4029,21951.0
+2022,6,Gràcia,30,la Salut,13337,6958,25269.0
+2022,6,Gràcia,31,la Vila de Gràcia,49852,31775,24861.0
+2022,6,Gràcia,32,el Camp d'en Grassot i Gràcia Nova,35033,18691,25713.0
+2022,7,Horta-Guinardó,33,el Baix Guinardó,25591,12611,22881.0
+2022,7,Horta-Guinardó,34,Can Baró,9271,4883,21214.0
+2022,7,Horta-Guinardó,35,el Guinardó,36994,19014,22316.0
+2022,7,Horta-Guinardó,36,la Font d'en Fargues,9527,5363,25997.0
+2022,7,Horta-Guinardó,37,el Carmel,32119,15546,17149.0
+2022,7,Horta-Guinardó,38,la Teixonera,11918,6010,18658.0
+2022,7,Horta-Guinardó,39,Sant Genís dels Agudells,7262,3481,19061.0
+2022,7,Horta-Guinardó,40,Montbau,5014,2562,21357.0
+2022,7,Horta-Guinardó,41,la Vall d'Hebron,5869,2657,24283.0
+2022,7,Horta-Guinardó,42,la Clota,669,416,21805.0
+2022,7,Horta-Guinardó,43,Horta,27875,13560,21721.0
+2022,8,Nou Barris,44,Vilapicina i la Torre Llobeta,25667,12321,20686.0
+2022,8,Nou Barris,45,Porta,27397,11523,18910.0
+2022,8,Nou Barris,46,el Turó de la Peira,16025,7058,16150.0
+2022,8,Nou Barris,47,Can Peguera,2187,1047,15389.0
+2022,8,Nou Barris,48,la Guineueta,15056,6801,20847.0
+2022,8,Nou Barris,49,Canyelles,6787,2920,19733.0
+2022,8,Nou Barris,50,les Roquetes,16156,7103,14750.0
+2022,8,Nou Barris,51,Verdun,12558,5947,15917.0
+2022,8,Nou Barris,52,la Prosperitat,26346,12214,17529.0
+2022,8,Nou Barris,53,la Trinitat Nova,7421,3467,14584.0
+2022,8,Nou Barris,54,Torre Baró,2908,1703,13610.0
+2022,8,Nou Barris,55,Ciutat Meridiana,10808,3957,12500.0
+2022,8,Nou Barris,56,Vallbona,1420,844,14194.0
+2022,9,Sant Andreu,57,la Trinitat Vella,10358,4198,13906.0
+2022,9,Sant Andreu,58,Baró de Viver,2603,1112,14437.0
+2022,9,Sant Andreu,59,el Bon Pastor,13553,5504,17346.0
+2022,9,Sant Andreu,60,Sant Andreu,57605,29415,22872.0
+2022,9,Sant Andreu,61,la Sagrera,29441,13681,21209.0
+2022,9,Sant Andreu,62,el Congrés i els Indians,14319,7079,21486.0
+2022,9,Sant Andreu,63,Navas,21947,10388,21838.0
+2022,10,Sant Martí,64,el Camp de l'Arpa del Clot,38207,20130,22780.0
+2022,10,Sant Martí,65,el Clot,26380,12542,22605.0
+2022,10,Sant Martí,66,el Parc i la Llacuna del Poblenou,15961,7722,23483.0
+2022,10,Sant Martí,67,la Vila Olímpica del Poblenou,9376,4690,31725.0
+2022,10,Sant Martí,68,el Poblenou,34103,17052,24534.0
+2022,10,Sant Martí,69,Diagonal Mar i el Front Marítim del Poblenou,13391,6330,26206.0
+2022,10,Sant Martí,70,el Besòs i el Maresme,26349,9868,15223.0
+2022,10,Sant Martí,71,Provençals del Poblenou,21092,9391,21594.0
+2022,10,Sant Martí,72,Sant Martí de Provençals,25852,11717,20240.0
+2022,10,Sant Martí,73,la Verneda i la Pau,28754,13077,18502.0
+2023,1,Ciutat Vella,1,el Raval,45671,23394,16226.0
+2023,1,Ciutat Vella,2,el Barri Gòtic,24460,10499,22359.0
+2023,1,Ciutat Vella,3,la Barceloneta,14274,9232,20898.0
+2023,1,Ciutat Vella,4,"Sant Pere, Santa Caterina i la Ribera",22041,14626,22723.0
+2023,2,Eixample,5,el Fort Pienc,34403,15567,27335.0
+2023,2,Eixample,6,la Sagrada Família,51712,27282,25862.0
+2023,2,Eixample,7,la Dreta de l'Eixample,44105,27040,35179.0
+2023,2,Eixample,8,l'Antiga Esquerra de l'Eixample,42751,24359,32736.0
+2023,2,Eixample,9,la Nova Esquerra de l'Eixample,57584,30293,29218.0
+2023,2,Eixample,10,Sant Antoni,38269,20147,26659.0
+2023,3,Sants-Montjuïc,11,el Poble-sec,38778,19189,20778.0
+2023,3,Sants-Montjuïc,12,la Marina del Prat Vermell,1678,901,19074.0
+2023,3,Sants-Montjuïc,13,la Marina de Port,30437,13369,19818.0
+2023,3,Sants-Montjuïc,14,la Font de la Guatlla,10499,5123,24496.0
+2023,3,Sants-Montjuïc,15,Hostafrancs,15969,8232,23266.0
+2023,3,Sants-Montjuïc,16,la Bordeta,19728,9448,23328.0
+2023,3,Sants-Montjuïc,17,Sants - Badal,24366,11945,22567.0
+2023,3,Sants-Montjuïc,18,Sants,44508,21403,25460.0
+2023,4,Les Corts,19,les Corts,45965,23343,32757.0
+2023,4,Les Corts,20,la Maternitat i Sant Ramon,24059,11805,29284.0
+2023,4,Les Corts,21,Pedralbes,12130,6119,47011.0
+2023,5,Sarrià-Sant Gervasi,22,"Vallvidrera, el Tibidabo i les Planes",4831,3083,34097.0
+2023,5,Sarrià-Sant Gervasi,23,Sarrià,24858,12868,41490.0
+2023,5,Sarrià-Sant Gervasi,24,les Tres Torres,16276,7067,49219.0
+2023,5,Sarrià-Sant Gervasi,25,Sant Gervasi - la Bonanova,26135,12793,43137.0
+2023,5,Sarrià-Sant Gervasi,26,Sant Gervasi - Galvany,47674,25648,43540.0
+2023,5,Sarrià-Sant Gervasi,27,el Putxet i el Farró,30030,16572,35054.0
+2023,6,Gràcia,28,Vallcarca i els Penitents,16330,9111,30204.0
+2023,6,Gràcia,29,el Coll,7740,4021,23889.0
+2023,6,Gràcia,30,la Salut,13491,6975,28968.0
+2023,6,Gràcia,31,la Vila de Gràcia,50048,31775,28516.0
+2023,6,Gràcia,32,el Camp d'en Grassot i Gràcia Nova,35319,18699,28599.0
+2023,7,Horta-Guinardó,33,el Baix Guinardó,25719,12626,25233.0
+2023,7,Horta-Guinardó,34,Can Baró,9421,4900,23682.0
+2023,7,Horta-Guinardó,35,el Guinardó,37575,19071,24269.0
+2023,7,Horta-Guinardó,36,la Font d'en Fargues,9709,5368,29640.0
+2023,7,Horta-Guinardó,37,el Carmel,32512,15551,18247.0
+2023,7,Horta-Guinardó,38,la Teixonera,12087,6034,20334.0
+2023,7,Horta-Guinardó,39,Sant Genís dels Agudells,7385,3482,20421.0
+2023,7,Horta-Guinardó,40,Montbau,5174,2562,22614.0
+2023,7,Horta-Guinardó,41,la Vall d'Hebron,5874,2657,26364.0
+2023,7,Horta-Guinardó,42,la Clota,699,417,24289.0
+2023,7,Horta-Guinardó,43,Horta,29395,13584,23759.0
+2023,8,Nou Barris,44,Vilapicina i la Torre Llobeta,25919,12344,22171.0
+2023,8,Nou Barris,45,Porta,28978,11524,20107.0
+2023,8,Nou Barris,46,el Turó de la Peira,16295,7066,17150.0
+2023,8,Nou Barris,47,Can Peguera,2170,1047,16222.0
+2023,8,Nou Barris,48,la Guineueta,15265,6801,22259.0
+2023,8,Nou Barris,49,Canyelles,6786,2920,20852.0
+2023,8,Nou Barris,50,les Roquetes,16523,7138,15654.0
+2023,8,Nou Barris,51,Verdun,12774,5943,16961.0
+2023,8,Nou Barris,52,la Prosperitat,26664,12218,18657.0
+2023,8,Nou Barris,53,la Trinitat Nova,7624,3468,15338.0
+2023,8,Nou Barris,54,Torre Baró,2939,1700,14765.0
+2023,8,Nou Barris,55,Ciutat Meridiana,10857,3958,13352.0
+2023,8,Nou Barris,56,Vallbona,1421,842,15483.0
+2023,9,Sant Andreu,57,la Trinitat Vella,10286,4197,15015.0
+2023,9,Sant Andreu,58,Baró de Viver,2582,1112,15239.0
+2023,9,Sant Andreu,59,el Bon Pastor,14434,5408,18336.0
+2023,9,Sant Andreu,60,Sant Andreu,57902,29527,24487.0
+2023,9,Sant Andreu,61,la Sagrera,29908,13770,22641.0
+2023,9,Sant Andreu,62,el Congrés i els Indians,14623,7109,23015.0
+2023,9,Sant Andreu,63,Navas,22064,10401,23532.0
+2023,10,Sant Martí,64,el Camp de l'Arpa del Clot,38343,20182,24627.0
+2023,10,Sant Martí,65,el Clot,26470,12584,24465.0
+2023,10,Sant Martí,66,el Parc i la Llacuna del Poblenou,16413,7787,26401.0
+2023,10,Sant Martí,67,la Vila Olímpica del Poblenou,9338,4723,36883.0
+2023,10,Sant Martí,68,el Poblenou,34151,17118,27325.0
+2023,10,Sant Martí,69,Diagonal Mar i el Front Marítim del Poblenou,13453,6330,30015.0
+2023,10,Sant Martí,70,el Besòs i el Maresme,27892,10057,16357.0
+2023,10,Sant Martí,71,Provençals del Poblenou,21273,9394,23471.0
+2023,10,Sant Martí,72,Sant Martí de Provençals,26169,11816,21707.0
+2023,10,Sant Martí,73,la Verneda i la Pau,29250,13614,19733.0
+2024,1,Ciutat Vella,1,el Raval,46934,23543,
+2024,1,Ciutat Vella,2,el Barri Gòtic,27222,10521,
+2024,1,Ciutat Vella,3,la Barceloneta,14526,9245,
+2024,1,Ciutat Vella,4,"Sant Pere, Santa Caterina i la Ribera",22473,14614,
+2024,2,Eixample,5,el Fort Pienc,36119,15605,
+2024,2,Eixample,6,la Sagrada Família,52825,27347,
+2024,2,Eixample,7,la Dreta de l'Eixample,44887,27121,
+2024,2,Eixample,8,l'Antiga Esquerra de l'Eixample,43808,24391,
+2024,2,Eixample,9,la Nova Esquerra de l'Eixample,58299,30322,
+2024,2,Eixample,10,Sant Antoni,38698,20159,
+2024,3,Sants-Montjuïc,11,el Poble-sec,39177,19210,
+2024,3,Sants-Montjuïc,12,la Marina del Prat Vermell,1977,1222,
+2024,3,Sants-Montjuïc,13,la Marina de Port,30960,13375,
+2024,3,Sants-Montjuïc,14,la Font de la Guatlla,10699,5120,
+2024,3,Sants-Montjuïc,15,Hostafrancs,16192,8247,
+2024,3,Sants-Montjuïc,16,la Bordeta,20392,9503,
+2024,3,Sants-Montjuïc,17,Sants - Badal,24931,12000,
+2024,3,Sants-Montjuïc,18,Sants,47063,21444,
+2024,4,Les Corts,19,les Corts,46740,23357,
+2024,4,Les Corts,20,la Maternitat i Sant Ramon,24313,11815,
+2024,4,Les Corts,21,Pedralbes,12498,6129,
+2024,5,Sarrià-Sant Gervasi,22,"Vallvidrera, el Tibidabo i les Planes",4901,3072,
+2024,5,Sarrià-Sant Gervasi,23,Sarrià,25113,12911,
+2024,5,Sarrià-Sant Gervasi,24,les Tres Torres,16393,7079,
+2024,5,Sarrià-Sant Gervasi,25,Sant Gervasi - la Bonanova,26750,12832,
+2024,5,Sarrià-Sant Gervasi,26,Sant Gervasi - Galvany,48398,25704,
+2024,5,Sarrià-Sant Gervasi,27,el Putxet i el Farró,30335,16590,
+2024,6,Gràcia,28,Vallcarca i els Penitents,16678,9181,
+2024,6,Gràcia,29,el Coll,7943,4028,
+2024,6,Gràcia,30,la Salut,13679,6999,
+2024,6,Gràcia,31,la Vila de Gràcia,51075,31797,
+2024,6,Gràcia,32,el Camp d'en Grassot i Gràcia Nova,36412,18739,
+2024,7,Horta-Guinardó,33,el Baix Guinardó,26280,12626,
+2024,7,Horta-Guinardó,34,Can Baró,9525,4913,
+2024,7,Horta-Guinardó,35,el Guinardó,38153,19211,
+2024,7,Horta-Guinardó,36,la Font d'en Fargues,9837,5353,
+2024,7,Horta-Guinardó,37,el Carmel,33037,15565,
+2024,7,Horta-Guinardó,38,la Teixonera,12433,6048,
+2024,7,Horta-Guinardó,39,Sant Genís dels Agudells,7766,3479,
+2024,7,Horta-Guinardó,40,Montbau,5286,2563,
+2024,7,Horta-Guinardó,41,la Vall d'Hebron,5889,2657,
+2024,7,Horta-Guinardó,42,la Clota,841,522,
+2024,7,Horta-Guinardó,43,Horta,31091,13609,
+2024,8,Nou Barris,44,Vilapicina i la Torre Llobeta,26293,12368,
+2024,8,Nou Barris,45,Porta,31329,11558,
+2024,8,Nou Barris,46,el Turó de la Peira,16820,7068,
+2024,8,Nou Barris,47,Can Peguera,2180,1047,
+2024,8,Nou Barris,48,la Guineueta,15373,6801,
+2024,8,Nou Barris,49,Canyelles,6797,2922,
+2024,8,Nou Barris,50,les Roquetes,16941,7139,
+2024,8,Nou Barris,51,Verdun,13194,5958,
+2024,8,Nou Barris,52,la Prosperitat,27291,12237,
+2024,8,Nou Barris,53,la Trinitat Nova,7726,3471,
+2024,8,Nou Barris,54,Torre Baró,3119,1737,
+2024,8,Nou Barris,55,Ciutat Meridiana,11090,3959,
+2024,8,Nou Barris,56,Vallbona,1437,842,
+2024,9,Sant Andreu,57,la Trinitat Vella,10661,4372,
+2024,9,Sant Andreu,58,Baró de Viver,2612,1112,
+2024,9,Sant Andreu,59,el Bon Pastor,15798,5463,
+2024,9,Sant Andreu,60,Sant Andreu,58651,29613,
+2024,9,Sant Andreu,61,la Sagrera,30392,13811,
+2024,9,Sant Andreu,62,el Congrés i els Indians,14945,7117,
+2024,9,Sant Andreu,63,Navas,22411,10445,
+2024,10,Sant Martí,64,el Camp de l'Arpa del Clot,39060,20187,
+2024,10,Sant Martí,65,el Clot,26767,12618,
+2024,10,Sant Martí,66,el Parc i la Llacuna del Poblenou,17039,7864,
+2024,10,Sant Martí,67,la Vila Olímpica del Poblenou,9366,4723,
+2024,10,Sant Martí,68,el Poblenou,34563,17184,
+2024,10,Sant Martí,69,Diagonal Mar i el Front Marítim del Poblenou,13494,6340,
+2024,10,Sant Martí,70,el Besòs i el Maresme,30485,10060,
+2024,10,Sant Martí,71,Provençals del Poblenou,21512,9410,
+2024,10,Sant Martí,72,Sant Martí de Provençals,26575,11820,
+2024,10,Sant Martí,73,la Verneda i la Pau,30345,13610,

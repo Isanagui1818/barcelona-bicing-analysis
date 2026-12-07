@@ -22,6 +22,9 @@ The same analysis as `Sample 10k.ipynb`, run directly on the **Parquet file with
 ## `analisis eventos.ipynb`: public holidays and FC Barcelona matches
 Uses the full Parquet dataset to check whether usage changes on special days. Public holidays come from the `holidays` library (national and Catalan) plus Barcelona's two local holidays per year, entered manually from the city council decrees. FC Barcelona home league matches (`Eventos/partidos_barca_liga.csv`) come from football-data.co.uk, with kick-off times converted to Barcelona time. Each day is compared with the same weekday in the surrounding weeks, and each match with equivalent days without a match; matches played behind closed doors (COVID) are used as a control group.
 
+## `analisis demografico.ipynb`: income, population density and housing by neighbourhood
+Moves the analysis from the 10 districts to the **73 neighbourhoods** to gain statistical power. Population (municipal register) and number of dwellings (cadastre) for 2020–2024 and disposable income per person for 2020–2023 come from Open Data BCN by census section (1,068 sections, which match across all sources and years) and are aggregated by neighbourhood in `Demografia/` (income weighted by population). Station altitude is used to test the effect of topography. Includes neighbourhood maps, Spearman correlations, density groups, hourly profiles and a weighted regression with standardised variables.
+
 ## Interactive charts: significant differences between districts (Dunn test)
 
 Full dataset (2020–2024):
@@ -35,3 +38,5 @@ Sample 10k (January–May 2024):
 - [Map: significant differences between districts, hour by hour — Sample 10k](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_diferencias_distritos_por_hora.html)
 
 All charts: [`Graphics/README.md`](../Graphics/README.md). To run the notebooks: `pip install -r ../requirements.txt`.
+
+Data sources for every dataset used: see the [Data sources](../README.md#data-sources) section of the main README.

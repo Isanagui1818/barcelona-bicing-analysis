@@ -137,3 +137,21 @@ salidas Plotly, pesadas e invisibles en GitHub). El exploratorio se guarda sin s
   −9 a −11 anclajes libres durante el partido, +3 a +5 después; sin público ≈ 0.
 - El `pip` del Python 3.13 de la autora estaba roto (faltaba `pip/_vendor/rich/console.py`); se reparó reinstalando
   pip 25.3 desde el wheel con `PYTHONPATH=<wheel> py -3.13 -m pip install --force-reinstall <wheel>`.
+
+## 6.ª iteración (dic-2026): `Script/analisis demografico.ipynb`
+
+- Datos oficiales Open Data BCN por sección censal (1.068, cruzan sin pérdidas): `pad_mdbas_sexe` (población 2020–2024),
+  `est-cadastre-habitatges-superficie` (viviendas 2020–2024), `renda-disponible-llars-bcn` (renta 2015–2023; se usa
+  2020–2023), límites de barrios `20170706-districtes-barris`. Códigos de sección: padrón `1001`, renta/catastro `1` →
+  normalizar a `distrito*1000 + sección`. Tablas en `Script/Demografia/` (`barrios_demografia.csv`, `barrios.geojson`).
+- Renta del barrio = media de secciones ponderada por población. Media 2020–2024 por barrio. Superficie en EPSG:25831.
+- Altitud de cada estación: columna `altitude` del listado de estaciones.
+- Resultados (63 barrios con estaciones): altitud ρ = 0,65 (β ≈ 0,67), renta ρ = 0,34 (β ≈ 0,24, p ≈ 0,01 con control),
+  densidad ρ ≈ −0,23 (n.s.), densidad pob. vs viv. ρ = 0,98. Perfil horario laborable opuesto: barrios densos = origen
+  (anclajes libres suben 7–9 h), poco densos = destino (bajan por la mañana).
+- Lección: verificar cada afirmación de las conclusiones contra los datos antes de escribirla (se detectaron dos errores así).
+
+## Norma: origen de los datos
+
+Cada dato nuevo que se use debe añadirse a la tabla **Data sources** del README principal (fuente con enlace,
+periodo, notebook donde se usa y transformaciones). Licencia Open Data BCN: CC BY 4.0.
