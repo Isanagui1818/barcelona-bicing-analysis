@@ -6,3 +6,4 @@ scikit-posthocs>=0.11
 networkx>=3.0
 pyarrow>=19.0
 nbformat>=5.10
+polars>=1.20

@@ -16,6 +16,9 @@ This folder contains:
 
 **Limitation:** the sample included here mainly covers January to May 2024, so the results should not be generalised to the whole year or to earlier years.
 
+## `analisis dataset completo.ipynb`: the whole analysis without sampling
+The same analysis as `Sample 10k.ipynb`, run directly on the **Parquet file with all ~223 million records (2020–2024)**. Instead of loading the data into memory, Polars reads the Parquet lazily and aggregates it by station and hour in a few seconds; maps and statistical tests only need that aggregated table (~12,000 rows). It also converts timestamps from UTC to Barcelona local time, keeps only stations in service, adds weekday/weekend hourly profiles and effect sizes, and compares the results of the sample with the full dataset.
+
 ## Interactive charts: significant differences between districts (Dunn test)
 - [Matrix of differences by time slot](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso.html)
 - [Network graph of districts](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grafo_red_distritos.html)

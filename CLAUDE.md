@@ -11,9 +11,10 @@ La autora también edita los README directamente en GitHub: hacer `git fetch` an
 | Ruta | Qué es |
 |---|---|
 | `Script/Sample 10K/Sample 10k.ipynb` | **Notebook principal**: análisis sobre la muestra de 10k. Autocontenido (CSV + GeoJSON en la misma carpeta). |
+| `Script/analisis dataset completo.ipynb` | **Análisis sin muestra** sobre el Parquet completo (223M filas) con Polars *lazy* (`scan_parquet` + `collect(engine='streaming')`). Se ejecuta en ~30 s. Gráficos con sufijo `_completo.html`. |
 | `Script/analisis exploratorio.ipynb` | Pipeline del dataset completo (~223M filas, 2020–2024) → Parquet + gráficos de docks por distrito. |
 | `Graphics/*.html` | Gráficos interactivos publicados (`https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/<archivo>.html`). La carpeta se llama **`Graphics`**, no `Gráficos`. |
-| `requirements.txt` | Dependencias (pandas, geopandas, plotly, scipy, scikit-posthocs, networkx, pyarrow). |
+| `requirements.txt` | Dependencias (pandas, geopandas, plotly, scipy, scikit-posthocs, networkx, pyarrow, polars). |
 
 Fuera del repo (carpeta padre `Sprint 10 Capston project/`): `Datos bicing/` (~15 GB, 54 CSV mensuales
 + `dataframe_consolidado.parquet` de 1,6 GB), una copia antigua de trabajo de los notebooks, la
@@ -89,8 +90,33 @@ salidas Plotly, pesadas e invisibles en GitHub). El exploratorio se guarda sin s
 - Sección 7 (conclusiones, limitaciones) y "Key Finding" del README reescritos con los nuevos resultados.
 - `Graphics/` regenerados: calor, boxplot, matriz Dunn, grafo y mapa por hora (geolocalización y barras no cambian).
 
+## Notebook del dataset completo (dic-2026, 3.ª iteración)
+
+- Método: `preparar(lf)` (plan lazy: estaciones del listado 2025, `status == 'IN_SERVICE'`, `last_updated` UTC →
+  `Europe/Madrid`, proxy, `tipo_dia`) → `tabla_uso(lf, por=...)` (agrega y añade distrito + renta). Las mismas funciones
+  se aplican a la muestra en la sección 8 para comparar con el mismo método.
+- **Los timestamps del dataset están en UTC** (el primer registro es 2019-12-31 23:00 = 1 de enero en Barcelona).
+- Resultados 2020–2024: distritos ε² = 0,21 (moderado), horas ε² = 0,011 (pequeño), renta ε² = 0,010 (pequeño),
+  Spearman renta–uso por distrito ρ = 0,55 (p = 0,10, no sig.), 431 pares Dunn en las 24 h. Más uso: Sarrià-Sant Gervasi y
+  Les Corts; menos: Ciutat Vella. Laborables: mínimo 4–5 h, subida 7–8 h, máximo 18 h.
+- La muestra ordena los distritos igual que el completo (Spearman 0,98–1,00) pero no sirve para perfiles horarios.
+- Con tantos datos todo es significativo → reportar siempre el tamaño del efecto (ε² = H/(n−1)).
+
 ## Pendiente
+
+- (Ninguno abierto en los notebooks; ver abajo lo corregido en la 4.ª iteración.)
 
 - Las observaciones estación×hora no son independientes (24 por estación): los p-valores a nivel de fila son
   optimistas (documentado en limitaciones; un análisis más robusto agregaría por estación).
 - Exploratorio: no se ha ejecutado con los datos completos tras los cambios (verificado con un subconjunto).
+
+## 4.ª iteración (dic-2026)
+
+- `Sample 10k.ipynb`: horas en **hora local** (`tz_localize('UTC').tz_convert('Europe/Madrid')`) y `tabla_final`
+  **sin ceros inventados** (solo combinaciones estación-hora con registros: 6.763 filas; antes 12.120 con 5.387 ceros).
+  Nuevos resultados del sample: horas KW = 54 (p < 0,001), distritos KW = 576, renta alta/baja mediana 18/15,
+  Spearman ρ = 0,65 (p = 0,043), 98 pares Dunn en 21 h. Coherente con el dataset completo.
+- **Todos los gráficos** de ambos notebooks llevan subtítulo con el periodo (`con_subtitulo(fig, PERIODO)`), calculado
+  de los datos: sample `31/12/2023 – 31/05/2024`, completo `01/01/2020 – 01/06/2024` (hora local). Los dos gráficos
+  que solo usan el listado de estaciones llevan `SUBTITULO_ESTACIONES` (Open Data BCN 2025).
+- El "Key Finding" del README se basa ahora en el dataset completo.
