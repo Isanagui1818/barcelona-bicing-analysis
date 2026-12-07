@@ -65,10 +65,26 @@ because some free docks must always remain so users can return bikes; and in
 hilly districts riders tend to take bikes downhill, so those stations empty
 out regardless of local demand.
 
+**The timing of bike redistribution is unknown.** The operator moves bikes
+between stations with vans, but the data does not say when or where. Every
+van movement changes the number of free docks exactly as a user would, so all
+the results based on the time of day (hourly profiles, origin and destination
+neighbourhoods, morning arrivals, holidays and matches) **mix user behaviour
+with the operator's logistics**, and redistribution can hide or exaggerate
+patterns. For example, if uphill stations are refilled every night, part of
+the altitude effect would reflect redistribution rather than usage. The
+comparisons with a control group (matches with vs without fans, holidays vs the
+same weekday) are the most robust, since routine redistribution should be
+similar in both cases, but this cannot be verified either. A natural next step
+would be to detect redistribution events in the data (sudden jumps in available
+bikes within a few minutes) and exclude them.
+
 ## Conclusions
 
 Results from the full dataset (01/01/2020 – 31/05/2024, 217 million records),
-always referring to the *estimated* usage given by the proxy variable.
+always referring to the *estimated* usage given by the proxy variable. All of
+them are subject to the assumptions of that proxy, including the unknown timing of
+bike redistribution described above: they should be read as evidence, not proof.
 
 **1. Where: the district is what matters most.** Estimated usage differs
 clearly between districts (Kruskal-Wallis, effect size ε² = 0.21, moderate).
@@ -91,6 +107,14 @@ strongest factor is the **altitude** of the stations (ρ = 0.65): bikes are
 taken downhill, so uphill stations empty out. In a joint regression altitude
 has the largest weight (standardised β ≈ 0.67) and income keeps a smaller but
 significant effect (β ≈ 0.24, p ≈ 0.01).
+Two explanations for the income effect were tested and **neither is confirmed
+by the data**: richer neighbourhoods have many more motorbikes (ρ = 0.79), but
+more motorbikes are not linked to less Bicing use; and they do not receive more
+bikes in the morning, so the usage is not driven by people commuting in from
+other neighbourhoods by Bicing. The richer neighbourhoods that do receive bikes
+in the morning are university and office areas (Pedralbes, 22@, Dreta de
+l'Eixample). People who commute to work in the hilly residential areas most
+likely arrive by bus, metro or train rather than cycling uphill.
 
 **4. Population and housing density shape the daily rhythm, not the average.**
 Density has little influence on average usage (small effect, not significant
@@ -130,7 +154,7 @@ per station.
 
 # Key charts
 
-The 10 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
+The 12 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
 
 **1. Where: the district is what matters most**
 - [Matrix of significant differences between districts, hour by hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso_completo.html) · `Distritos_por_promedio_de_uso_completo.html`
@@ -143,6 +167,8 @@ The 10 charts that support the conclusions above, grouped by conclusion (full da
 **3. Altitude matters most, income adds a smaller effect of its own**
 - [Joint regression: weight of altitude, income and density (coefficients with confidence intervals)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/modelo_coeficientes_completo.html) · `modelo_coeficientes_completo.html`
 - [Usage by low / medium / high level of altitude, income, population density and housing density](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grupos_barrios_completo.html) · `grupos_barrios_completo.html`
+- [Do richer neighbourhoods have more motorbikes? (income vs motorbikes per 1,000 inhabitants)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/renta_motos_completo.html) · `renta_motos_completo.html`
+- [Morning bike arrivals by neighbourhood income: origins vs destinations](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/origen_destino_barrios_completo.html) · `origen_destino_barrios_completo.html`
 
 **4. Population and housing density shape the daily rhythm**
 - [Weekday hourly profile by population density (residential origins vs destinations)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/densidad_perfil_horario_completo.html) · `densidad_perfil_horario_completo.html`
@@ -170,6 +196,8 @@ All Open Data BCN datasets are published by Barcelona City Council under a
 | Disposable household income per person | [Open Data BCN – Household disposable income](https://opendata-ajuntament.barcelona.cat/data/en/dataset/renda-disponible-llars-bcn) | 2020–2023 | `analisis demografico.ipynb` | By census section, aggregated by neighbourhood weighted by population. 2024 not yet published. |
 | Population | [Open Data BCN – Population by sex (municipal register)](https://opendata-ajuntament.barcelona.cat/data/en/dataset/pad_mdbas_sexe) | 2020–2024 | `analisis demografico.ipynb` | By census section, aggregated by neighbourhood. |
 | Number of dwellings | [Open Data BCN – Housing premises by surface area (cadastre)](https://opendata-ajuntament.barcelona.cat/data/en/dataset/est-cadastre-habitatges-superficie) | 2020–2024 | `analisis demografico.ipynb` | By census section, aggregated by neighbourhood. |
+| Motorbikes and cars per 1,000 inhabitants | [Open Data BCN – Vehicle register, motorisation index](https://opendata-ajuntament.barcelona.cat/data/en/dataset/est_vehicles_index_motor) | 2020–2023 | `analisis demografico.ipynb` | By census section, aggregated by neighbourhood weighted by population (`Script/Demografia/barrios_motorizacion.csv`). 2024 discarded: 83% of values missing. |
+| Premises with economic activity | [Open Data BCN – Census of ground-floor premises for economic activity](https://opendata-ajuntament.barcelona.cat/data/en/dataset/cens-locals-planta-baixa-act-economica) | 2022 and 2024 | `analisis demografico.ipynb` | Active premises counted by neighbourhood (`Script/Demografia/barrios_locales_actividad.csv`), used as a proxy for jobs in shops, bars and offices. |
 | National and Catalan public holidays | [`holidays`](https://pypi.org/project/holidays/) Python library | 2020–2024 | `analisis eventos.ipynb` | Official working-day calendar, including holidays moved from Sundays. |
 | Barcelona local public holidays | Mayoral decrees published in the [Gaseta Municipal](https://bcnroc.ajuntament.barcelona.cat/) (2021, 2023, 2024) and labour calendars in the press, e.g. [betevé](https://beteve.cat/economia/calendari-laboral-2020-catalunya-barcelona/) (2020, 2022) | 2020–2024 | `analisis eventos.ipynb` | Two per year, entered manually in the notebook. |
 | FC Barcelona league matches | [football-data.co.uk](https://www.football-data.co.uk/spainm.php) (La Liga, seasons 2019–20 to 2023–24) | Jan 2020 – May 2024 | `analisis eventos.ipynb` | `Script/Eventos/partidos_barca_liga.csv`. Kick-off times converted from UK time to Barcelona time; stadium and closed-door matches (COVID) added. |

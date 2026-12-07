@@ -177,11 +177,35 @@ periodo, notebook donde se usa y transformaciones). Licencia Open Data BCN: CC B
 
 ## Estructura de los listados de gráficos (decisión de la autora)
 
-- **README principal ("Key charts"):** solo los gráficos que respaldan las conclusiones (10), agrupados por
-  conclusión (1. distrito · 2. hora y estacionalidad · 3. altitud y renta · 4. densidad · 5. eventos · 6. muestra vs
+- **README principal ("Key charts"):** solo los gráficos que respaldan las conclusiones (12), agrupados por
+  conclusión (1. distrito · 2. hora y estacionalidad · 3. altitud, renta y sus hipótesis · 4. densidad · 5. eventos · 6. muestra vs
   completo), con nombre de archivo. Si cambian las conclusiones, revisar esta selección.
-- **`Graphics/README.md`:** los 26 gráficos que existen, cada uno con su **nombre de archivo exacto** (`` `archivo.html` ``),
+- **`Graphics/README.md`:** los 29 gráficos que existen, cada uno con su **nombre de archivo exacto** (`` `archivo.html` ``),
   agrupados por origen (1. Dataset completo · 2. Sample 10k · 3. Listado de estaciones 2025) y dentro por variable;
   al principio, tabla de orígenes y un **índice variable → archivos** (los gráficos multivariable salen en varias filas).
 - Al añadir o renombrar un gráfico: actualizar ambos listados y comprobar que todo `Graphics/*.html` aparece una vez
   en `Graphics/README.md` y que no hay enlaces rotos.
+
+## 8.ª iteración (dic-2026): ¿por qué más uso en barrios con más renta? (sección 9 de `analisis demografico.ipynb`)
+
+- Hipótesis de la autora: (1) más motos → menos bici; (2) el uso lo generan trabajadores que vienen de otros barrios
+  (servicio doméstico, cuidados, hostelería).
+- Datos nuevos (Open Data BCN, CC BY 4.0): `est_vehicles_index_motor` (motos/turismos por 1.000 hab., por sección; 2024
+  descartado por 83 % NA; filas `NC` eliminadas) → `Demografia/barrios_motorizacion.csv`; `cens-locals-planta-baixa-act-economica`
+  (locales `Actiu`, 2022 y 2024) → `Demografia/barrios_locales_actividad.csv`.
+- Indicadores: `llegadas_manana` = anclajes libres 6 h − 10 h en laborables (+ = destino); `uso_por_1000_hab`.
+- Resultados: renta–motos ρ = 0,79, pero motos–uso ρ = +0,38 y en el modelo n.s. (p = 0,20) → H1 no se confirma.
+  Llegadas–renta ρ = −0,04 → H2 no se ve en el Bicing; origen/destino lo marcan densidad (ρ = −0,67) y altitud.
+  Barrios ricos destino = universidades/oficinas (Pedralbes: Diagonal/UPC; 22@; Dreta de l'Eixample).
+  Motos–altitud ρ = 0,21 (n.s.): no decir que los barrios con más motos son los altos.
+- Generadores de listados (en el scratchpad, temporales): el catálogo de `Graphics/README.md` y los "Key charts" del
+  README principal se generan por separado; si se pierden, editar los README a mano manteniendo la estructura.
+
+## Matiz transversal: momento de la reposición (dic-2026)
+
+- No se sabe **cuándo ni dónde** el operador repone bicis con furgonetas: afecta a todo resultado basado en la hora
+  (perfiles, origen/destino, llegadas por la mañana, festivos, partidos) y puede confundirse con el efecto de la altitud.
+  Está documentado en el README (sección del proxy + inicio de Conclusions) y en las limitaciones de los 4 notebooks
+  (y en el apartado 9.5 del demográfico). Las comparaciones con grupo de control son las más sólidas.
+- Los notebooks se editaron directamente (celdas de texto) tras generarlos: si se regeneran desde scripts, conservar estos
+  textos. Siguiente paso posible: detectar reposiciones (saltos bruscos de bicis disponibles) y excluirlas.

@@ -1,6 +1,6 @@
 # Interactive charts
 
-All 26 charts published in this folder, grouped by the data they come from and by explanatory variable.
+All 29 charts published in this folder, grouped by the data they come from and by explanatory variable.
 Each entry shows its exact file name. File names ending in `_completo.html` come from the full dataset; the same name
 without that suffix is the equivalent chart from the 10k sample.
 
@@ -17,11 +17,13 @@ Charts that analyse several variables appear in every row they apply to.
 | Explanatory variable | Full dataset | Sample 10k | Station list 2025 |
 |---|---|---|---|
 | Bicing network | — | — | `Geolocalizacion_estaciones_bicing.html`<br>`Num_estaciones_bicing_interactivo.html` |
-| Time | `perfil_horario_distritos_completo.html`<br>`Mapa_de_calor_uso_bicis_completo.html`<br>`evolucion_mensual_distritos_completo.html`<br>`estacionalidad_mensual_completo.html`<br>`Distritos_por_promedio_de_uso_completo.html`<br>`mapa_diferencias_distritos_por_hora_completo.html`<br>`densidad_perfil_horario_completo.html`<br>`calendario_eventos_completo.html`<br>`festivos_perfil_horario_completo.html` | `Mapa_de_calor_uso_bicis.html`<br>`Distritos_por_promedio_de_uso.html`<br>`mapa_diferencias_distritos_por_hora.html` | — |
+| Time | `perfil_horario_distritos_completo.html`<br>`Mapa_de_calor_uso_bicis_completo.html`<br>`evolucion_mensual_distritos_completo.html`<br>`estacionalidad_mensual_completo.html`<br>`Distritos_por_promedio_de_uso_completo.html`<br>`mapa_diferencias_distritos_por_hora_completo.html`<br>`densidad_perfil_horario_completo.html`<br>`renta_perfil_horario_completo.html`<br>`calendario_eventos_completo.html`<br>`festivos_perfil_horario_completo.html` | `Mapa_de_calor_uso_bicis.html`<br>`Distritos_por_promedio_de_uso.html`<br>`mapa_diferencias_distritos_por_hora.html` | — |
 | District | `perfil_horario_distritos_completo.html`<br>`evolucion_mensual_distritos_completo.html`<br>`Distritos_por_promedio_de_uso_completo.html`<br>`grafo_red_distritos_completo.html`<br>`mapa_diferencias_distritos_por_hora_completo.html`<br>`comparacion_muestra_completo.html` | `Distritos_por_promedio_de_uso.html`<br>`grafo_red_distritos.html`<br>`mapa_diferencias_distritos_por_hora.html` | `Num_estaciones_bicing_interactivo.html` |
-| Income | `diagrama_cajas_grupos_renta_completo.html`<br>`mapa_barrios_demografia_completo.html`<br>`dispersion_barrios_demografia_completo.html`<br>`grupos_barrios_completo.html`<br>`modelo_coeficientes_completo.html` | `diagrama_cajas_grupos_renta.html` | — |
-| Population density and housing | `densidad_perfil_horario_completo.html`<br>`mapa_barrios_demografia_completo.html`<br>`dispersion_barrios_demografia_completo.html`<br>`grupos_barrios_completo.html`<br>`modelo_coeficientes_completo.html` | — | — |
+| Income | `diagrama_cajas_grupos_renta_completo.html`<br>`mapa_barrios_demografia_completo.html`<br>`dispersion_barrios_demografia_completo.html`<br>`grupos_barrios_completo.html`<br>`modelo_coeficientes_completo.html`<br>`renta_motos_completo.html`<br>`renta_perfil_horario_completo.html`<br>`origen_destino_barrios_completo.html` | `diagrama_cajas_grupos_renta.html` | — |
+| Population density and housing | `densidad_perfil_horario_completo.html`<br>`mapa_barrios_demografia_completo.html`<br>`dispersion_barrios_demografia_completo.html`<br>`grupos_barrios_completo.html`<br>`modelo_coeficientes_completo.html`<br>`origen_destino_barrios_completo.html` | — | — |
 | Topography (altitude) | `mapa_barrios_demografia_completo.html`<br>`dispersion_barrios_demografia_completo.html`<br>`grupos_barrios_completo.html`<br>`modelo_coeficientes_completo.html` | — | — |
+| Motorbikes and cars | `mapa_barrios_demografia_completo.html`<br>`renta_motos_completo.html` | — | — |
+| Economic activity | `mapa_barrios_demografia_completo.html`<br>`origen_destino_barrios_completo.html` | — | — |
 | Public holidays | `calendario_eventos_completo.html`<br>`festivos_variacion_uso_completo.html`<br>`festivos_perfil_horario_completo.html` | — | — |
 | Barça matches | `calendario_eventos_completo.html`<br>`estaciones_estadios_completo.html`<br>`partidos_barca_completo.html` | — | — |
 
@@ -53,10 +55,16 @@ Charts that analyse several variables appear in every row they apply to.
 
 ### Income, density, housing and topography combined (73 neighbourhoods)
 
-- [Neighbourhood map with a variable selector: population density, housing density, income, altitude, usage and residents per station — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_barrios_demografia_completo.html) · `mapa_barrios_demografia_completo.html`
+- [Neighbourhood map with a variable selector: population density, housing density, income, altitude, motorbikes, economic activity, usage per resident, morning arrivals and residents per station — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/mapa_barrios_demografia_completo.html) · `mapa_barrios_demografia_completo.html`
 - [Usage vs income, population density, housing density and altitude (scatter plots) — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/dispersion_barrios_demografia_completo.html) · `dispersion_barrios_demografia_completo.html`
 - [Usage by low / medium / high level of income, population density, housing density and altitude — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grupos_barrios_completo.html) · `grupos_barrios_completo.html`
 - [Joint regression: which variable explains usage best (coefficients with confidence intervals) — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/modelo_coeficientes_completo.html) · `modelo_coeficientes_completo.html`
+
+### Why more usage in richer neighbourhoods? Motorbikes and commuting
+
+- [Do richer neighbourhoods have more motorbikes? (income vs motorbikes per 1,000 inhabitants, coloured by usage) — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/renta_motos_completo.html) · `renta_motos_completo.html`
+- [Weekday hourly profile by neighbourhood income level — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/renta_perfil_horario_completo.html) · `renta_perfil_horario_completo.html`
+- [Morning bike arrivals by neighbourhood income: origins vs destinations (size = economic activity) — Full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/origen_destino_barrios_completo.html) · `origen_destino_barrios_completo.html`
 
 ### Special events: public holidays
 
