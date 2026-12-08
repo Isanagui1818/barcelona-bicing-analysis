@@ -234,3 +234,13 @@ periodo, notebook donde se usa y transformaciones). Licencia Open Data BCN: CC B
   altitud refleja sobre todo vaciado + reposición) y matiza, sin sustituir, las anteriores. Tabla **"How the results changed
   as variables were added"** con la cronología de 8 pasos (proyecto original → reposición). Key charts: 15, por conclusión.
 - Antes de cada commit se revisan todos los archivos del repo (incluidos HTML) en busca de rutas locales o datos personales.
+
+## 10.ª iteración (dic-2026): comprobación de todas las conclusiones con el flujo de usuarios estimado
+
+- Sección 7 de `analisis reposicion.ipynb` (caché ampliada: `estacion_mes`, `ciudad_hora`, `estadio_hora`). Resultados:
+  distritos ε² 0,185 (se mantiene), orden de distritos cambia (ρ rangos −0,41), **horas ε² 0,48 (cambia: grande)**,
+  confinamiento −89 % (abril 2020: 3.297/día vs ~30.000), crecimiento +15 % 2021→2023, agosto −5 a −14 %, festivos
+  −23,5 % (100 % bajan), partidos Camp Nou +96 bicis/h antes y −158 después (sin público ≈ 0), motos ρ +0,34 (n.s. en
+  modelo; renta y motos colineales). README: viñeta nueva en la conclusión 7 y paso 9 de la cronología; 17 key charts.
+- Comprobación de privacidad: script `privacidad` (regex de rutas/correo) sobre `git ls-files` + no rastreados, excluyendo
+  el PDF; el commit solo se hace si termina con 0 hallazgos.

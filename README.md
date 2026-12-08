@@ -151,6 +151,17 @@ station and hour, too little for hourly patterns or events.
 - What holds with both measures: the commuting pattern, dense neighbourhoods as
   morning origins, no destination effect in richer neighbourhoods, and fans as
   the cause of the changes around football matches.
+- **Checking every proxy conclusion on the full dataset with the estimated
+  user flow:** most of them **hold or become stronger**. Districts still differ
+  (ε² = 0.185); the COVID lockdown cut bike pick-ups by 89% (3,297 a day in
+  April 2020 vs about 30,000); weekday holidays reduce them by 23.5% (all 49
+  holidays fall); and matches with fans move bikes near Camp Nou (about 96 an
+  hour arrive before kick-off and 158 leave after the match) but not behind
+  closed doors; motorbikes still do not explain the income effect. **Two things
+  change**: the ranking of districts (more movement in the centre than uphill)
+  and the weight of the time of day, which goes from small to large
+  (ε² = 0.48). The estimated user flow also shows usage growing by 15% from 2021
+  to 2023, which the proxy did not capture.
 
 ### How the results changed as variables were added
 
@@ -164,6 +175,7 @@ station and hour, too little for hourly patterns or events.
 | 6. Neighbourhood demographics | Official income, population, housing and station altitude for 73 neighbourhoods | Income became significant (ρ = 0.34), **altitude emerged as the strongest factor** (ρ = 0.65) and density turned out to shape the daily rhythm (origins vs destinations). |
 | 7. Motorbikes and economic activity | Motorisation index and premises with economic activity | Neither more motorbikes nor commuting workers explain the income effect. |
 | 8. **Inference of van redistribution** | Van movements detected in the 5-minute readings | The operator refills uphill stations (ρ = +0.78) and free docks follow altitude rather than estimated pick-ups. The **altitude effect of step 6 largely reflects how bikes are redistributed**, and the estimated user flow points to central, dense districts. The proxy is kept, but this is how its results should be read. |
+| 9. Full check with the estimated user flow | District and hour tests, seasonality, holidays, matches and motorbikes recomputed on the full dataset | Most conclusions hold or get stronger (lockdown −89%, holidays −23.5%, matches confirmed); the district ranking and the weight of the time of day change; growth of 15% from 2021 to 2023 appears. |
 
 **Limitations.** Free docks are only a proxy for bikes in use: redistribution,
 the free docks every station keeps so bikes can be returned, and topography all
@@ -177,7 +189,7 @@ example, building a bike-redistribution forecast per station.
 
 # Key charts
 
-The 15 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
+The 17 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
 
 **1. Where: the district is what matters most**
 - [Matrix of significant differences between districts, hour by hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso_completo.html) · `Distritos_por_promedio_de_uso_completo.html`
@@ -207,6 +219,8 @@ The 15 charts that support the conclusions above, grouped by conclusion (full da
 - [Users ride bikes down and the operator takes them back up: net flows by station altitude](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/reposicion_altitud_completo.html) · `reposicion_altitud_completo.html`
 - [Does the proxy measure the same as the estimated user flow? Free docks vs bikes picked up, by station](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/proxy_vs_flujo_usuarios_completo.html) · `proxy_vs_flujo_usuarios_completo.html`
 - [When does the operator redistribute? Bikes moved by vans in each hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/reposicion_por_hora_completo.html) · `reposicion_por_hora_completo.html`
+- [Districts ranked by the estimated user flow and by the proxy](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/flujo_usuarios_distritos_completo.html) · `flujo_usuarios_distritos_completo.html`
+- [Seasonality of the estimated user flow: bikes picked up per day by month (2020 lockdown and growth)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/flujo_usuarios_estacionalidad_completo.html) · `flujo_usuarios_estacionalidad_completo.html`
 
 # Data sources
 
