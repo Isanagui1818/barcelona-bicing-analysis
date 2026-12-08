@@ -166,16 +166,37 @@ station and hour, too little for hourly patterns or events.
   and the weight of the time of day, which goes from small to large
   (ε² = 0.48).
 
-**8. Over time, both usage and frequency grow** (estimated user flow). From
-2021 to 2023 bike pick-ups per day rose by 15% and uses per bike per day by 17%,
-and from January–May 2023 to January–May 2024 by a further 4% and 6.5%; 86% of
-the months grew compared with the same month of the previous year. The visible
-fleet (bikes parked at 4:00) and the number of stations stayed stable, so the
-growth comes from **each bike being used more often**, not from more bikes or
-stations. Over the same period the fleet was electrified (e-bikes went from 18%
-to 50% of the bikes parked at night), which coincides with the growth but does
-not prove it caused it. The free-docks proxy barely changed (+1%) and does not
-capture this growth.
+**8. Over time, usage grows, driven by e-bikes** (estimated user flow).
+- From 2021 to 2023 bike pick-ups per day rose by 15%, and from January–May
+  2023 to January–May 2024 by a further 4%; 86% of the months grew compared
+  with the same month of the previous year. The visible fleet (bikes parked at
+  4:00) and the number of stations stayed stable. The free-docks proxy barely
+  changed (+1%) and does not capture this growth.
+- **E-bikes explain almost all of it.** The data records how many mechanical
+  and electric bikes each station has. An e-bike is used about 12 times a day,
+  **2.6 times more than a mechanical bike** (≈ 4.7). From 2021 to 2023 the
+  visible fleet went from about 970 to 1,960 e-bikes and from 4,330 to 3,260
+  mechanical bikes, and e-bikes rose from 38% to 61% of the bikes picked up.
+  Decomposing the growth, **105% of it comes from that change in the fleet**,
+  while the frequency of each type of bike on its own even fell slightly (−5%):
+  the average uses per bike rise because there are more e-bikes, not because
+  each bike is used more. Month by month, the months with the largest increase
+  in e-bikes are those with the largest increase in usage (ρ = +0.50). Station
+  by station there is no relation (ρ = +0.03), as e-bikes circulate across the
+  whole network.
+- **E-bikes also go uphill**: uphill stations lose far fewer e-bikes than
+  mechanical bikes (≈ 0.6 vs ≈ 4.5 per station and day).
+
+**9. Competition: Bicing kept growing after other shared services arrived**
+(descriptive). The city awarded licences for about 7,000 shared motorbikes and
+3,031 private shared e-bikes in May 2020, almost at the start of the data and
+during COVID, so their effect cannot be measured: there is no "before" period.
+Describing what happened afterwards, Bicing did not slow down: compared with
+the same month of the previous year it grew 3% in 2021 (partly a post-COVID
+recovery), 6.4% in the first half of 2022 and 8.8% from July 2022 (when the
+competition authority questioned several motorbike-sharing operators) to May
+2024. Later milestones (the 2024 metropolitan motorbike licences and the new
+round of private bike licences at the end of 2024) fall outside the data.
 
 ### How the results changed as variables were added
 
@@ -190,7 +211,9 @@ capture this growth.
 | 7. Motorbikes and economic activity | Motorisation index and premises with economic activity | Neighbourhoods with more motorbikes per inhabitant do not use Bicing less, and workers commuting in are not visible in Bicing. |
 | 8. **Inference of van redistribution** | Van movements detected in the 5-minute readings | The operator refills uphill stations (ρ = +0.78) and free docks follow altitude rather than estimated pick-ups. The **altitude effect of step 6 largely reflects how bikes are redistributed**, and the estimated user flow points to central, dense districts. The proxy is kept, but this is how its results should be read. |
 | 9. Full check with the estimated user flow | District and hour tests, seasonality, holidays, matches and motorbikes recomputed on the full dataset | Most conclusions hold or get stronger (lockdown −89%, holidays −23.5%, matches confirmed); the district ranking and the weight of the time of day change; growth of 15% from 2021 to 2023 appears. |
-| 10. Evolution over time | Volume, frequency per bike, usage per station, visible fleet and share of e-bikes, month by month | Usage and frequency both grow (+15% and +17% from 2021 to 2023) with a stable fleet and network, while the fleet becomes electric; the proxy does not show it. |
+| 10. Evolution over time | Volume, frequency per bike, usage per station, visible fleet and share of e-bikes, month by month | Usage and average frequency both grow (+15% and +17% from 2021 to 2023) with a stable fleet and network; the proxy does not show it. |
+| 11. Competition milestones | Licences for shared motorbikes and private shared e-bikes (May 2020) and the motorbike-sharing conflict (July 2022), marked on the evolution chart | Bicing kept growing after each milestone (+3%, +6.4%, +8.8%), but the effect of competition cannot be isolated (it arrived with COVID and almost at the start of the data). |
+| 12. Mechanical vs electric bikes | User flow split by type of bike | E-bikes are used 2.6 times more than mechanical bikes and the shift to e-bikes explains the growth (105%); they also reduce the downhill imbalance. This corrects step 10: the average frequency rises because of the fleet mix, not because each bike is used more. |
 
 **Limitations.** Free docks are only a proxy for bikes in use: redistribution,
 the free docks every station keeps so bikes can be returned, and topography all
@@ -204,7 +227,7 @@ example, building a bike-redistribution forecast per station.
 
 # Key charts
 
-The 18 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
+The 20 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
 
 **1. Where: the district is what matters most**
 - [Matrix of significant differences between districts, hour by hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso_completo.html) · `Distritos_por_promedio_de_uso_completo.html`
@@ -237,8 +260,12 @@ The 18 charts that support the conclusions above, grouped by conclusion (full da
 - [Districts ranked by the estimated user flow and by the proxy](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/flujo_usuarios_distritos_completo.html) · `flujo_usuarios_distritos_completo.html`
 - [Seasonality of the estimated user flow: bikes picked up per day by month (2020 lockdown and growth)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/flujo_usuarios_estacionalidad_completo.html) · `flujo_usuarios_estacionalidad_completo.html`
 
-**8. Over time, both usage and frequency grow**
-- [Is Bicing used more, more often, or both? Volume, uses per bike, usage per station and fleet, month by month](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/evolucion_uso_frecuencia_completo.html) · `evolucion_uso_frecuencia_completo.html`
+**8. Over time, usage grows, driven by e-bikes**
+- [E-bikes vs mechanical bikes: bikes picked up per day and uses per bike](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/electricas_uso_completo.html) · `electricas_uso_completo.html`
+- [Do e-bikes go uphill? Net user flow by type of bike and station altitude](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/electricas_altitud_completo.html) · `electricas_altitud_completo.html`
+
+**9. Competition: Bicing kept growing after other shared services arrived**
+- [Is Bicing used more, more often, or both? Monthly evolution with the competition milestones](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/evolucion_uso_frecuencia_completo.html) · `evolucion_uso_frecuencia_completo.html`
 
 # Data sources
 
@@ -260,6 +287,7 @@ All Open Data BCN datasets are published by Barcelona City Council under a
 | Premises with economic activity | [Open Data BCN – Census of ground-floor premises for economic activity](https://opendata-ajuntament.barcelona.cat/data/en/dataset/cens-locals-planta-baixa-act-economica) | 2022 and 2024 | `analisis demografico.ipynb` | Active premises counted by neighbourhood (`Script/Demografia/barrios_locales_actividad.csv`), used as a proxy for jobs in shops, bars and offices. |
 | National and Catalan public holidays | [`holidays`](https://pypi.org/project/holidays/) Python library | 2020–2024 | `analisis eventos.ipynb` | Official working-day calendar, including holidays moved from Sundays. |
 | Barcelona local public holidays | Mayoral decrees published in the [Gaseta Municipal](https://bcnroc.ajuntament.barcelona.cat/) (2021, 2023, 2024) and labour calendars in the press, e.g. [betevé](https://beteve.cat/economia/calendari-laboral-2020-catalunya-barcelona/) (2020, 2022) | 2020–2024 | `analisis eventos.ipynb` | Two per year, entered manually in the notebook. |
+| Shared mobility milestones (competition) | City council licence awards reported by [Híbridos y Eléctricos](https://www.hibridosyelectricos.com/articulo/actualidad/barcelona-adjudica-definitivamente-licencias-motos-bicis-electricas-compartidas/20200519180009035249.html) (19/05/2020) and [Ara](https://es.ara.cat/economia/guerra-abierta-empresas-motosharing-barcelona_1_4438111.html) (July 2022); later milestones in [Ara](https://es.ara.cat/sociedad/movilidad/funcionaran-10-000-motos-compartidas-circularan-area-metropolitana_1_5185367.html) and [Ara](https://es.ara.cat/sociedad/barcelona/barcelona-eliminara-bicicletas-compartidas-partir-1-enero_1_5757895.html) | 2020–2024 | `analisis reposicion.ipynb` | Dates only (no data on the operators' fleets or trips): marked on the evolution chart as descriptive context. |
 | FC Barcelona league matches | [football-data.co.uk](https://www.football-data.co.uk/spainm.php) (La Liga, seasons 2019–20 to 2023–24) | Jan 2020 – May 2024 | `analisis eventos.ipynb` | `Script/Eventos/partidos_barca_liga.csv`. Kick-off times converted from UK time to Barcelona time; stadium and closed-door matches (COVID) added. |
 
 # Repository structure

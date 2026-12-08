@@ -254,3 +254,18 @@ periodo, notebook donde se usa y transformaciones). Licencia Open Data BCN: CC B
   (usos por bici visible y día) +16,9 % de 2021 a 2023; ene–may 2023→2024 +4,2 % y +6,5 %; flota visible (~5.300 bicis a
   las 4 h) y estaciones estables; eléctricas 18 % → 50 %; proxy +1,2 % (no lo capta). README: conclusión 8 y paso 10 de la
   cronología; 18 key charts; catálogo de 42 gráficos.
+
+## 12.ª iteración (dic-2026): competencia y bicis eléctricas (secciones 7.6–7.7 de `analisis reposicion.ipynb`)
+
+- Columnas `num_bikes_available_types.mechanical/ebike`: sin nulos y suman el total en el 100 % de lecturas → aptas.
+  Caché ampliada con flujos por tipo (`tipo_mes`, `tipo_estacion_ano`). El flujo por tipo cuenta algo más que el total
+  (se anula menos en 5 min): +22,7 % vs +15,4 % de crecimiento; usar solo para comparaciones relativas.
+- Eléctrica ≈ 12 usos/día vs mecánica ≈ 4,7 (×2,6). Descomposición 2021→2023: 105 % del crecimiento por cambio de flota
+  (más eléctricas), −5 % por frecuencia dentro de cada tipo. **Corrige** "cada bici se usa más": la frecuencia media sube por
+  la mezcla de flota. Mes a mes ρ = +0,50; por estación ρ = +0,03 (las eléctricas circulan por la red). Altitud: estaciones
+  altas pierden ≈ 0,6 eléctricas vs ≈ 4,5 mecánicas por día.
+- Competencia: solo fechas (licencias motos ~7.000 y bicis privadas 3.031 el 19/05/2020; conflicto motosharing 07/2022;
+  AMB oct-2024 y nuevas licencias de bicis fin 2024 fuera de los datos). Lectura **descriptiva**: interanual +3 % (2021),
+  +6,4 % (S1 2022), +8,8 % (jul 2022–may 2024). No se puede aislar el efecto (llega con la COVID y sin periodo previo).
+- README: conclusión 8 reescrita (eléctricas), conclusión 9 (competencia), pasos 11–12 de la cronología, fila de fuentes de
+  hitos; 20 key charts; catálogo 44.
