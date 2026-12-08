@@ -100,11 +100,14 @@ except during the 2020 COVID lockdown, when it fell to its lowest level.
 Across the 73 neighbourhoods, the altitude of the stations is the variable most
 related to estimated usage (ρ = 0.65; standardised β ≈ 0.67 in a joint
 regression), and income keeps a smaller but significant effect (ρ = 0.34;
-β ≈ 0.24). Two explanations for the income effect were tested and neither is
-confirmed: richer neighbourhoods have many more motorbikes (ρ = 0.79), but that
-is not linked to less Bicing use; and they do not receive more bikes in the
-morning (ρ = −0.04), so the usage is not driven by people commuting in by
-Bicing. The richer neighbourhoods that do receive bikes in the morning are
+β ≈ 0.24). Two hypotheses were tested and neither is confirmed:
+- **More motorbikes, less Bicing?** Neighbourhoods with more motorbikes per
+  inhabitant (which are the richer ones, ρ = 0.79) do **not** use Bicing less:
+  the relation is positive (ρ = +0.38) and never becomes significantly negative
+  when density, altitude or income are taken into account.
+- **Usage driven by workers commuting in from other neighbourhoods?** Richer
+  neighbourhoods do not receive more bikes in the morning (ρ = −0.04), so if
+  those commutes exist they are not made by Bicing. The richer neighbourhoods that do receive bikes in the morning are
 university and office areas (Pedralbes, 22@, Dreta de l'Eixample).
 
 **4. Population and housing density shape the daily rhythm, not the average.**
@@ -157,11 +160,22 @@ station and hour, too little for hourly patterns or events.
   April 2020 vs about 30,000); weekday holidays reduce them by 23.5% (all 49
   holidays fall); and matches with fans move bikes near Camp Nou (about 96 an
   hour arrive before kick-off and 158 leave after the match) but not behind
-  closed doors; motorbikes still do not explain the income effect. **Two things
+  closed doors; and neighbourhoods with more motorbikes still do not use Bicing
+  less (they use it more: +0.57 after accounting for density and altitude). **Two things
   change**: the ranking of districts (more movement in the centre than uphill)
   and the weight of the time of day, which goes from small to large
-  (ε² = 0.48). The estimated user flow also shows usage growing by 15% from 2021
-  to 2023, which the proxy did not capture.
+  (ε² = 0.48).
+
+**8. Over time, both usage and frequency grow** (estimated user flow). From
+2021 to 2023 bike pick-ups per day rose by 15% and uses per bike per day by 17%,
+and from January–May 2023 to January–May 2024 by a further 4% and 6.5%; 86% of
+the months grew compared with the same month of the previous year. The visible
+fleet (bikes parked at 4:00) and the number of stations stayed stable, so the
+growth comes from **each bike being used more often**, not from more bikes or
+stations. Over the same period the fleet was electrified (e-bikes went from 18%
+to 50% of the bikes parked at night), which coincides with the growth but does
+not prove it caused it. The free-docks proxy barely changed (+1%) and does not
+capture this growth.
 
 ### How the results changed as variables were added
 
@@ -173,9 +187,10 @@ station and hour, too little for hourly patterns or events.
 | 4. Full dataset (217M records) | Parquet processed with Polars, effect sizes | District effect moderate (ε² = 0.21), hour effect small (0.01); with only 10 districts the income–usage correlation was not significant (ρ = 0.55, p = 0.10). |
 | 5. Special events | Public holidays and FC Barcelona matches | Holidays behave like Sundays and matches with fans move bikes near the stadium, while closed-door matches do not: the proxy captures real behaviour. |
 | 6. Neighbourhood demographics | Official income, population, housing and station altitude for 73 neighbourhoods | Income became significant (ρ = 0.34), **altitude emerged as the strongest factor** (ρ = 0.65) and density turned out to shape the daily rhythm (origins vs destinations). |
-| 7. Motorbikes and economic activity | Motorisation index and premises with economic activity | Neither more motorbikes nor commuting workers explain the income effect. |
+| 7. Motorbikes and economic activity | Motorisation index and premises with economic activity | Neighbourhoods with more motorbikes per inhabitant do not use Bicing less, and workers commuting in are not visible in Bicing. |
 | 8. **Inference of van redistribution** | Van movements detected in the 5-minute readings | The operator refills uphill stations (ρ = +0.78) and free docks follow altitude rather than estimated pick-ups. The **altitude effect of step 6 largely reflects how bikes are redistributed**, and the estimated user flow points to central, dense districts. The proxy is kept, but this is how its results should be read. |
 | 9. Full check with the estimated user flow | District and hour tests, seasonality, holidays, matches and motorbikes recomputed on the full dataset | Most conclusions hold or get stronger (lockdown −89%, holidays −23.5%, matches confirmed); the district ranking and the weight of the time of day change; growth of 15% from 2021 to 2023 appears. |
+| 10. Evolution over time | Volume, frequency per bike, usage per station, visible fleet and share of e-bikes, month by month | Usage and frequency both grow (+15% and +17% from 2021 to 2023) with a stable fleet and network, while the fleet becomes electric; the proxy does not show it. |
 
 **Limitations.** Free docks are only a proxy for bikes in use: redistribution,
 the free docks every station keeps so bikes can be returned, and topography all
@@ -189,7 +204,7 @@ example, building a bike-redistribution forecast per station.
 
 # Key charts
 
-The 17 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
+The 18 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
 
 **1. Where: the district is what matters most**
 - [Matrix of significant differences between districts, hour by hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso_completo.html) · `Distritos_por_promedio_de_uso_completo.html`
@@ -202,7 +217,7 @@ The 17 charts that support the conclusions above, grouped by conclusion (full da
 **3. Altitude, income and the hypotheses tested**
 - [Joint regression: weight of altitude, income and density (coefficients with confidence intervals)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/modelo_coeficientes_completo.html) · `modelo_coeficientes_completo.html`
 - [Usage by low / medium / high level of altitude, income, population density and housing density](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grupos_barrios_completo.html) · `grupos_barrios_completo.html`
-- [Do richer neighbourhoods have more motorbikes? (income vs motorbikes per 1,000 inhabitants)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/renta_motos_completo.html) · `renta_motos_completo.html`
+- [Do neighbourhoods with more motorbikes use Bicing less? (income vs motorbikes per 1,000 inhabitants, coloured by usage)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/renta_motos_completo.html) · `renta_motos_completo.html`
 - [Morning bike arrivals by neighbourhood income: origins vs destinations](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/origen_destino_barrios_completo.html) · `origen_destino_barrios_completo.html`
 
 **4. Population and housing density shape the daily rhythm**
@@ -221,6 +236,9 @@ The 17 charts that support the conclusions above, grouped by conclusion (full da
 - [When does the operator redistribute? Bikes moved by vans in each hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/reposicion_por_hora_completo.html) · `reposicion_por_hora_completo.html`
 - [Districts ranked by the estimated user flow and by the proxy](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/flujo_usuarios_distritos_completo.html) · `flujo_usuarios_distritos_completo.html`
 - [Seasonality of the estimated user flow: bikes picked up per day by month (2020 lockdown and growth)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/flujo_usuarios_estacionalidad_completo.html) · `flujo_usuarios_estacionalidad_completo.html`
+
+**8. Over time, both usage and frequency grow**
+- [Is Bicing used more, more often, or both? Volume, uses per bike, usage per station and fleet, month by month](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/evolucion_uso_frecuencia_completo.html) · `evolucion_uso_frecuencia_completo.html`
 
 # Data sources
 

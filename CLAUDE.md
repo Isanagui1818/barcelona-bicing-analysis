@@ -244,3 +244,13 @@ periodo, notebook donde se usa y transformaciones). Licencia Open Data BCN: CC B
   modelo; renta y motos colineales). README: viñeta nueva en la conclusión 7 y paso 9 de la cronología; 17 key charts.
 - Comprobación de privacidad: script `privacidad` (regex de rutas/correo) sobre `git ls-files` + no rastreados, excluyendo
   el PDF; el commit solo se hace si termina con 0 hallazgos.
+
+## 11.ª iteración (dic-2026): hipótesis de las motos bien planteada + evolución temporal
+
+- **La hipótesis de la autora es "más motos por habitante → menos uso del Bicing"** (el supuesto secundario es que esos
+  barrios son los ricos). NO es "las motos explican la renta". Resultado: no se confirma con ninguna medida; proxy motos–uso
+  ρ = +0,38 (n.s. al descontar densidad/altitud), flujo estimado +0,57 significativo al descontar densidad y altitud.
+- Evolución (sección 7.6 de `analisis reposicion.ipynb`, caché `evolucion_dia.parquet`): volumen +15,4 % y frecuencia
+  (usos por bici visible y día) +16,9 % de 2021 a 2023; ene–may 2023→2024 +4,2 % y +6,5 %; flota visible (~5.300 bicis a
+  las 4 h) y estaciones estables; eléctricas 18 % → 50 %; proxy +1,2 % (no lo capta). README: conclusión 8 y paso 10 de la
+  cronología; 18 key charts; catálogo de 42 gráficos.
