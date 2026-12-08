@@ -178,9 +178,9 @@ periodo, notebook donde se usa y transformaciones). Licencia Open Data BCN: CC B
 ## Estructura de los listados de gráficos (decisión de la autora)
 
 - **README principal ("Key charts"):** solo los gráficos que respaldan las conclusiones (12), agrupados por
-  conclusión (1. distrito · 2. hora y estacionalidad · 3. altitud, renta y sus hipótesis · 4. densidad · 5. eventos · 6. muestra vs
+  conclusión (1. proxy y reposición · 2. dónde (uso real) · 3. renta, densidad y altitud · 4. cuándo · 5. eventos · 6. muestra vs
   completo), con nombre de archivo. Si cambian las conclusiones, revisar esta selección.
-- **`Graphics/README.md`:** los 29 gráficos que existen, cada uno con su **nombre de archivo exacto** (`` `archivo.html` ``),
+- **`Graphics/README.md`:** los 37 gráficos que existen, cada uno con su **nombre de archivo exacto** (`` `archivo.html` ``),
   agrupados por origen (1. Dataset completo · 2. Sample 10k · 3. Listado de estaciones 2025) y dentro por variable;
   al principio, tabla de orígenes y un **índice variable → archivos** (los gráficos multivariable salen en varias filas).
 - Al añadir o renombrar un gráfico: actualizar ambos listados y comprobar que todo `Graphics/*.html` aparece una vez
@@ -209,3 +209,28 @@ periodo, notebook donde se usa y transformaciones). Licencia Open Data BCN: CC B
   (y en el apartado 9.5 del demográfico). Las comparaciones con grupo de control son las más sólidas.
 - Los notebooks se editaron directamente (celdas de texto) tras generarlos: si se regeneran desde scripts, conservar estos
   textos. Siguiente paso posible: detectar reposiciones (saltos bruscos de bicis disponibles) y excluirlas.
+
+## 9.ª iteración (dic-2026): `Script/analisis reposicion.ipynb` — CAMBIA LAS CONCLUSIONES PRINCIPALES
+
+- Detección de furgonetas en las lecturas de 5 min: salto ≥ 8 bicis entre lecturas seguidas (≤ 10 min) **sin** que las
+  vecinas (< 500 m, mismo bloque de 15 min) cambien ≥ 5 en el mismo sentido. Validación: madrugada 88,5 % furgoneta,
+  salida de partidos 5 %, rutas carga→descarga < 3 km en 60 min 80 % (vs 49 % usuarios), estable con umbral 6/8/10.
+- Proceso mes a mes (54 meses, ~2 min) con caché en `Datos bicing/cache_reposicion/` (fuera del repo): corre en cualquier
+  equipo. No imprimir rutas absolutas en las salidas (repo público).
+- Resultados: operador ~2.900 bicis/día laborable (2.100 finde), ~250/h con parones 6–7 h y 14–15 h; reposición neta vs
+  altitud ρ = +0,78 (sube bicis). **Proxy vs uso real (bicis cogidas) por estación ρ = −0,21; proxy vs altitud +0,50**:
+  el proxy medía estaciones vacías. Uso real por distrito: Eixample 83, Gràcia 74, Ciutat Vella 68, Sant Martí 63 …
+  Nou Barris 24. Modelo uso real por barrio: renta +0,50, densidad +0,51, altitud −0,59 (R² 0,52).
+- (Sustituido, ver "Decisión de la autora" abajo.) Antes: Conclusions priorizando el "uso real"; los resultados basados en el
+  proxy (tests por distrito, eventos, estacionalidad, motos) están señalados. Los notebooks anteriores se conservan.
+- Pendiente posible: recalcular con el uso real los tests por distrito, eventos y la hipótesis de las motos.
+
+## Decisión de la autora (dic-2026): el proxy sigue siendo la medida principal
+
+- No hay datos reales de uso (trayectos). Lo que el notebook de reposición calcula es un **flujo de usuarios estimado**
+  con los mismos datos de las estaciones: **nunca llamarlo "uso real"**. Gráficos renombrados a `flujo_usuarios_*` y
+  `proxy_vs_flujo_usuarios_completo.html`.
+- README: Conclusions 1–6 basadas en el proxy (anclajes libres); la 7 explica la inferencia de la reposición (el efecto de la
+  altitud refleja sobre todo vaciado + reposición) y matiza, sin sustituir, las anteriores. Tabla **"How the results changed
+  as variables were added"** con la cronología de 8 pasos (proyecto original → reposición). Key charts: 15, por conclusión.
+- Antes de cada commit se revisan todos los archivos del repo (incluidos HTML) en busca de rutas locales o datos personales.

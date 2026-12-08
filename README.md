@@ -65,96 +65,119 @@ because some free docks must always remain so users can return bikes; and in
 hilly districts riders tend to take bikes downhill, so those stations empty
 out regardless of local demand.
 
-**The timing of bike redistribution is unknown.** The operator moves bikes
-between stations with vans, but the data does not say when or where. Every
-van movement changes the number of free docks exactly as a user would, so all
-the results based on the time of day (hourly profiles, origin and destination
-neighbourhoods, morning arrivals, holidays and matches) **mix user behaviour
-with the operator's logistics**, and redistribution can hide or exaggerate
-patterns. For example, if uphill stations are refilled every night, part of
-the altitude effect would reflect redistribution rather than usage. The
-comparisons with a control group (matches with vs without fans, holidays vs the
-same weekday) are the most robust, since routine redistribution should be
-similar in both cases, but this cannot be verified either. A natural next step
-would be to detect redistribution events in the data (sudden jumps in available
-bikes within a few minutes) and exclude them.
+**Detecting van redistribution (project review).** The operator moves bikes
+between stations with vans, and every van movement changes the number of free
+docks exactly as a user would. The data does not record these movements, but
+they can be inferred from the 5-minute readings (see
+`Script/analisis reposicion.ipynb`): a van moves around ten bikes at a single
+station, while mass usage (rush hour, the end of a football match) makes all
+the nearby stations fill or empty at the same time. Removing the van movements
+gives an **estimated user flow** (bikes picked up and returned by users). It is
+an estimate from the same station data, not real trip data, which is not
+available: the project keeps the free-docks proxy as its main measure and uses
+the estimated user flow only to interpret it.
 
 ## Conclusions
 
 Results from the full dataset (01/01/2020 – 31/05/2024, 217 million records),
-always referring to the *estimated* usage given by the proxy variable. All of
-them are subject to the assumptions of that proxy, including the unknown timing of
-bike redistribution described above: they should be read as evidence, not proof.
+using the **free-docks proxy** as the measure of estimated usage. They depend on
+that assumption and should be read as evidence, not proof. Point 7 explains how
+the inference of van redistribution changes the way some of them should be read.
 
 **1. Where: the district is what matters most.** Estimated usage differs
-clearly between districts (Kruskal-Wallis, effect size ε² = 0.21, moderate).
-The uphill, higher-income districts Sarrià-Sant Gervasi and Les Corts show the
-most estimated usage, and Ciutat Vella the least. The differences persist at
-every hour of the day.
+clearly between districts (Kruskal-Wallis, effect size ε² = 0.21, moderate) and
+at every hour of the day. The uphill, higher-income districts Sarrià-Sant
+Gervasi and Les Corts show the most estimated usage and Ciutat Vella the least
+(but see point 7).
 
 **2. When: daily routines shape the hourly profile.** The time of day has a
 smaller effect (ε² = 0.01). On working days usage is lowest at 4:00–5:00, rises
-with the morning commute (7:00–8:00) and peaks at 18:00; weekends follow a
-flatter curve. Across the year usage is fairly stable (slightly higher in summer
-and autumn), except during the 2020 COVID lockdown, when estimated usage fell
-to its lowest level.
+with the morning commute and peaks at 18:00; weekends follow a flatter curve.
+Across the year usage is fairly stable (slightly higher in summer and autumn),
+except during the 2020 COVID lockdown, when it fell to its lowest level.
 
-**3. Altitude matters most, income adds a smaller effect of its own.** At
-district level (n = 10) the income–usage correlation was not significant
-(Spearman ρ = 0.55, p = 0.10). Measured across the 73 neighbourhoods with
-official data, income is related to usage (ρ = 0.34, p = 0.007), but the
-strongest factor is the **altitude** of the stations (ρ = 0.65): bikes are
-taken downhill, so uphill stations empty out. In a joint regression altitude
-has the largest weight (standardised β ≈ 0.67) and income keeps a smaller but
-significant effect (β ≈ 0.24, p ≈ 0.01).
-Two explanations for the income effect were tested and **neither is confirmed
-by the data**: richer neighbourhoods have many more motorbikes (ρ = 0.79), but
-more motorbikes are not linked to less Bicing use; and they do not receive more
-bikes in the morning, so the usage is not driven by people commuting in from
-other neighbourhoods by Bicing. The richer neighbourhoods that do receive bikes
-in the morning are university and office areas (Pedralbes, 22@, Dreta de
-l'Eixample). People who commute to work in the hilly residential areas most
-likely arrive by bus, metro or train rather than cycling uphill.
+**3. Altitude is the strongest factor; income adds a smaller effect of its own.**
+Across the 73 neighbourhoods, the altitude of the stations is the variable most
+related to estimated usage (ρ = 0.65; standardised β ≈ 0.67 in a joint
+regression), and income keeps a smaller but significant effect (ρ = 0.34;
+β ≈ 0.24). Two explanations for the income effect were tested and neither is
+confirmed: richer neighbourhoods have many more motorbikes (ρ = 0.79), but that
+is not linked to less Bicing use; and they do not receive more bikes in the
+morning (ρ = −0.04), so the usage is not driven by people commuting in by
+Bicing. The richer neighbourhoods that do receive bikes in the morning are
+university and office areas (Pedralbes, 22@, Dreta de l'Eixample).
 
 **4. Population and housing density shape the daily rhythm, not the average.**
-Density has little influence on average usage (small effect, not significant
-in the joint model), and housing density carries the same information as
-population density. But the weekday hourly profiles are almost opposite:
-dense residential neighbourhoods behave as **origins** (bikes parked at night
-leave from 7:00 and come back in the evening), while low-density
-neighbourhoods with offices, universities or on the hills behave as
-**destinations** (bikes arrive in the morning).
+Density has little influence on average usage, and housing density carries the
+same information as population density. But the weekday hourly profiles are
+almost opposite: dense residential neighbourhoods behave as **origins** (bikes
+leave from 7:00 and come back in the evening), while low-density areas with
+offices, universities or on the hills behave as **destinations**.
 
 **5. Special events show that the data captures real behaviour.**
 - On **weekday public holidays** the hourly profile becomes that of a
-  **Sunday**: the 8:00 and 18:00 commuting peaks disappear, and usage drops on
-  94% of the 49 holidays analysed (median −1.7%, Wilcoxon p < 0.001).
+  **Sunday**: the commuting peaks disappear and usage drops on 94% of the 49
+  holidays analysed (median −1.7%, Wilcoxon p < 0.001).
 - During **FC Barcelona home matches with fans**, stations within 800 m of the
-  stadium lose on average **9–11 free docks** while the match is played (fans
-  arrive by bike and leave it there) and gain 3–5 above normal afterwards, both
-  at Camp Nou and at the Olympic Stadium in Montjuïc (2023–24).
-- In matches played **behind closed doors** (COVID) the effect disappears
-  (< 1 dock), which points to fans as its cause.
+  stadium lose on average **9–11 free docks** while the match is played and
+  gain 3–5 afterwards, both at Camp Nou and in Montjuïc (2023–24); the effect
+  disappears in matches **behind closed doors**.
 
-**6. The 10k sample was enough for the main conclusion, not for the details.**
-It ranked the districts almost exactly like the full dataset (rank correlation
-0.98–1.00), but with less than one record per station and hour, and only
-January–May 2024, it could not show hourly patterns or event effects. Processing
-the full Parquet lazily with Polars removed the need for sampling: the whole
-analysis runs in under a minute.
+**6. The 10k sample was enough for the main ranking, not for the details.** It
+ranked the districts almost exactly like the full dataset (rank correlation
+0.98–1.00), but it only covered January–May 2024 with less than one record per
+station and hour, too little for hourly patterns or events.
 
-**Limitations.** Free docks are only a proxy for bikes in use: van
-redistribution, the free docks every station keeps so bikes can be returned,
-and topography all affect it. Real trip data would allow separating usage
-from redistribution and, for example, building a bike-redistribution forecast
-per station.
+**7. Inferring van redistribution: what the proxy really captures.**
+- Van redistribution can be told apart from mass usage by its **synchrony with
+  nearby stations**: 88.5% of the large night-time jumps are classified as vans,
+  but only 5% of those at the end of matches with fans, and 80% of van pick-ups
+  have a van drop-off nearby within the next hour (the vans' routes).
+- The operator moves about **2,900 bikes a day** on working days (2,100 at
+  weekends), around 250 an hour day and night, with pauses at 6–7 h and
+  14–15 h (possibly shift changes).
+- **Users ride bikes downhill and the operator takes them back up**: a
+  station's net redistribution is strongly related to its altitude (ρ = +0.78).
+- Consequently, the free docks of a station follow its altitude (ρ = +0.50) and
+  are not related to the bikes users pick up according to the estimated user
+  flow (ρ = −0.21). The high estimated usage of uphill stations in points 1 and 3
+  mainly reflects that **they empty out and are refilled by the operator**,
+  rather than more usage. The estimated user flow points instead to more
+  movement in central, dense districts (Eixample, Gràcia, Ciutat Vella, Sant
+  Martí), related to higher income (+0.50), higher density (+0.51) and lower
+  altitude (−0.59). As it comes from the same station data and cannot be checked
+  against trip records, it qualifies the proxy's conclusions rather than
+  replacing them.
+- What holds with both measures: the commuting pattern, dense neighbourhoods as
+  morning origins, no destination effect in richer neighbourhoods, and fans as
+  the cause of the changes around football matches.
+
+### How the results changed as variables were added
+
+| Step | What was added or changed | Effect on the results |
+|---|---|---|
+| 1. Original project (2025) | 10k sample, district income from a news article, proxy computed as capacity − free docks | That formula actually measured **parked bikes**, the opposite of the project's assumption. Lower-income districts appeared to use the service more. Hours were in UTC, hours without data were filled with zeros (5,387 of 12,120 rows) and three districts were lost when merging income. |
+| 2. Proxy aligned with the assumption | Free docks = bikes in use | The ranking **reversed**: Sarrià-Sant Gervasi and Les Corts at the top, Ciutat Vella at the bottom; higher-income districts with more estimated usage. |
+| 3. Local time and no invented zeros | Times converted to Barcelona time; only real station-hour data | Differences between hours became visible and the sample results moved close to the full dataset's. |
+| 4. Full dataset (217M records) | Parquet processed with Polars, effect sizes | District effect moderate (ε² = 0.21), hour effect small (0.01); with only 10 districts the income–usage correlation was not significant (ρ = 0.55, p = 0.10). |
+| 5. Special events | Public holidays and FC Barcelona matches | Holidays behave like Sundays and matches with fans move bikes near the stadium, while closed-door matches do not: the proxy captures real behaviour. |
+| 6. Neighbourhood demographics | Official income, population, housing and station altitude for 73 neighbourhoods | Income became significant (ρ = 0.34), **altitude emerged as the strongest factor** (ρ = 0.65) and density turned out to shape the daily rhythm (origins vs destinations). |
+| 7. Motorbikes and economic activity | Motorisation index and premises with economic activity | Neither more motorbikes nor commuting workers explain the income effect. |
+| 8. **Inference of van redistribution** | Van movements detected in the 5-minute readings | The operator refills uphill stations (ρ = +0.78) and free docks follow altitude rather than estimated pick-ups. The **altitude effect of step 6 largely reflects how bikes are redistributed**, and the estimated user flow points to central, dense districts. The proxy is kept, but this is how its results should be read. |
+
+**Limitations.** Free docks are only a proxy for bikes in use: redistribution,
+the free docks every station keeps so bikes can be returned, and topography all
+affect it. The redistribution inference is validated only indirectly (night-time
+jumps, matches, van routes), misses van moves under eight bikes, and its user
+flow is a lower bound. Trip data would allow measuring usage directly and, for
+example, building a bike-redistribution forecast per station.
 
 # Final project presentation:
 - [Final project presentation](https://www.canva.com/design/DAGmCY6ezpQ/jewSJEZVutvoF-PRD4fX7Q/edit?utm_content=DAGmCY6ezpQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 # Key charts
 
-The 12 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
+The 15 charts that support the conclusions above, grouped by conclusion (full dataset, 2020–2024). All the charts of the project — including the rest of the full-dataset analysis, the original 10k sample and the station maps — are listed by origin and explanatory variable, with their exact file names, in [`Graphics/README.md`](Graphics/README.md).
 
 **1. Where: the district is what matters most**
 - [Matrix of significant differences between districts, hour by hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/Distritos_por_promedio_de_uso_completo.html) · `Distritos_por_promedio_de_uso_completo.html`
@@ -164,7 +187,7 @@ The 12 charts that support the conclusions above, grouped by conclusion (full da
 - [Hourly usage profile by district: weekdays vs weekends](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/perfil_horario_distritos_completo.html) · `perfil_horario_distritos_completo.html`
 - [Seasonality: average usage by month of the year (2020 COVID lockdown visible)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/estacionalidad_mensual_completo.html) · `estacionalidad_mensual_completo.html`
 
-**3. Altitude matters most, income adds a smaller effect of its own**
+**3. Altitude, income and the hypotheses tested**
 - [Joint regression: weight of altitude, income and density (coefficients with confidence intervals)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/modelo_coeficientes_completo.html) · `modelo_coeficientes_completo.html`
 - [Usage by low / medium / high level of altitude, income, population density and housing density](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/grupos_barrios_completo.html) · `grupos_barrios_completo.html`
 - [Do richer neighbourhoods have more motorbikes? (income vs motorbikes per 1,000 inhabitants)](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/renta_motos_completo.html) · `renta_motos_completo.html`
@@ -179,6 +202,11 @@ The 12 charts that support the conclusions above, grouped by conclusion (full da
 
 **6. The original sample vs the full dataset**
 - [Average usage by district: 10k sample vs full dataset](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/comparacion_muestra_completo.html) · `comparacion_muestra_completo.html`
+
+**7. Inferring van redistribution**
+- [Users ride bikes down and the operator takes them back up: net flows by station altitude](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/reposicion_altitud_completo.html) · `reposicion_altitud_completo.html`
+- [Does the proxy measure the same as the estimated user flow? Free docks vs bikes picked up, by station](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/proxy_vs_flujo_usuarios_completo.html) · `proxy_vs_flujo_usuarios_completo.html`
+- [When does the operator redistribute? Bikes moved by vans in each hour](https://isanagui1818.github.io/barcelona-bicing-analysis/Graphics/reposicion_por_hora_completo.html) · `reposicion_por_hora_completo.html`
 
 # Data sources
 
@@ -209,6 +237,7 @@ All Open Data BCN datasets are published by Barcelona City Council under a
 - `Script/analisis dataset completo.ipynb` — the same analysis on the **full Parquet dataset (223M records, 2020–2024) without sampling**: Polars lazy aggregation, local time zone, weekday/weekend hourly profiles, effect sizes and a sample-vs-full comparison. Runs in under a minute.
 - `Script/analisis eventos.ipynb` — special events on the full dataset: national, Catalan and Barcelona public holidays (`holidays` library + local holidays from the city council decrees) and FC Barcelona home league matches (`Script/Eventos/partidos_barca_liga.csv`, from football-data.co.uk). Matches played behind closed doors during COVID act as a control group.
 - `Script/analisis demografico.ipynb` — usage at the level of the 73 neighbourhoods (*barris*) against official Open Data BCN data: population (municipal register) and housing (cadastre) for 2020–2024 and disposable income per person for 2020–2023, aggregated from census sections (`Script/Demografia/`), plus station altitude. Includes Spearman correlations, density groups and a multivariate regression.
+- `Script/analisis reposicion.ipynb` — detects van redistribution in the 5-minute readings (jump size + synchrony with nearby stations, validated with night-time jumps, football matches and van routes), describes when and where the operator redistributes bikes, and builds an **estimated user flow** (bikes picked up and returned by users, from the same station data) to interpret the proxy. Processes the Parquet month by month, so it runs on any machine; intermediate results are cached next to the data.
 - `Graphics/` — interactive HTML charts published with GitHub Pages (`*_completo.html` = full dataset).
 
 # How to run

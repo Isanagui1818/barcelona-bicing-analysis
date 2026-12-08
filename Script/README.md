@@ -25,6 +25,9 @@ Uses the full Parquet dataset to check whether usage changes on special days. Pu
 ## `analisis demografico.ipynb`: income, population density and housing by neighbourhood
 Moves the analysis from the 10 districts to the **73 neighbourhoods** to gain statistical power. Population (municipal register) and number of dwellings (cadastre) for 2020–2024 and disposable income per person for 2020–2023 come from Open Data BCN by census section (1,068 sections, which match across all sources and years) and are aggregated by neighbourhood in `Demografia/` (income weighted by population). Station altitude is used to test the effect of topography. Includes neighbourhood maps, Spearman correlations, density groups, hourly profiles and a weighted regression with standardised variables. A final section tests two explanations for the higher usage in richer neighbourhoods, using the motorisation index (motorbikes per 1,000 inhabitants) and the census of premises with economic activity: more motorbikes, or workers commuting in from other neighbourhoods.
 
+## `analisis reposicion.ipynb`: inferring van redistribution
+The free-docks proxy mixes users and the operator's vans. This notebook infers van redistribution from the 5-minute readings: a van moves around ten bikes at a single station, while mass usage (rush hour, the end of a football match) changes all the nearby stations at once. The rule is validated with night-time jumps, football matches and van routes, and is robust to the threshold. It shows when and where the operator redistributes bikes (it takes them back uphill) and builds an **estimated user flow** (bikes picked up and returned by users). This is an estimate from the same station data, not real trip data: it is used to interpret the proxy, which remains the main measure. The Parquet is processed month by month, so it runs on any machine.
+
 ## Interactive charts: significant differences between districts (Dunn test)
 
 Full dataset (2020–2024):
